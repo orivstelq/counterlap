@@ -35,6 +35,10 @@ format must represent timing and classification events, lap and pit events, posi
 telemetry, provenance and known coverage or gaps. Validate bundles at their import
 boundary. Provider mappings belong in offline adapters.
 See the [canonical session format](docs/canonical-session.md) for schema and generator details.
+Schema v2 adds partial historical evidence with explicitly unavailable geometry,
+event-family completeness and local import receipts. The default public build ships
+the original synthetic session. Local file selection requires loopback import mode.
+See the [historical import and provenance guide](docs/historical-import.md).
 
 Each field or segment with a distinct basis must identify its provenance and one of
 these data classifications:

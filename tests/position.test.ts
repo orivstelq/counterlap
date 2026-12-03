@@ -9,6 +9,7 @@ const raw: unknown = JSON.parse(readFileSync(new URL('../data/synthetic/breakwat
 function validated(input: unknown = raw) {
   const result = validateSession(input);
   if (!result.ok) throw new Error(JSON.stringify(result.issue));
+  if (result.session.schemaVersion !== 1) throw new Error('Expected the schema v1 test fixture.');
   return result.session;
 }
 function arden(session: CanonicalSession) {

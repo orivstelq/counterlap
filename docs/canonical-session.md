@@ -1,8 +1,10 @@
 # Canonical race sessions
 
-Schema **1** is the provider-independent JSON contract. The schema decoders in
+This document describes schema **1**, the original provider-independent JSON contract. The schema decoders in
 [src/domain/session/schema.ts](../src/domain/session/schema.ts) define its TypeScript
-types. Provider adapters normalize into the contract before calling the validator.
+types. The runtime also supports schema **2** for partial historical evidence with
+explicitly unavailable geometry. See the [historical import guide](historical-import.md)
+for v2 field semantics and compatibility.
 
 ## Identity, time and circuit
 

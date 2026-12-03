@@ -25,6 +25,7 @@ function eventOf<T extends RaceEvent['type']>(session: CanonicalSession, type: T
 function fixture(): CanonicalSession {
   const result = validateSession(input);
   if (!result.ok) throw new Error(JSON.stringify(result.issue));
+  if (result.session.schemaVersion !== 1) throw new Error('Expected the schema v1 test fixture.');
   return result.session;
 }
 
@@ -51,7 +52,7 @@ describe('canonical session boundary', () => {
   it.each([
     { value: [], code: 'type', path: [] },
     { value: {}, code: 'required', path: ['schemaVersion'] },
-    { value: { schemaVersion: 2 }, code: 'unsupported-version', path: ['schemaVersion'] },
+    { value: { schemaVersion: 3 }, code: 'unsupported-version', path: ['schemaVersion'] },
     { value: { schemaVersion: '1' }, code: 'type', path: ['schemaVersion'] },
     { value: { schemaVersion: 1.5 }, code: 'range', path: ['schemaVersion'] },
     { value: { schemaVersion: 1 }, code: 'required', path: ['id'] },

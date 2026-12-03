@@ -4,6 +4,7 @@ import { createTelemetryAnalysis } from '../../domain/telemetry/compare.ts';
 import type { TelemetryLap } from '../../domain/telemetry/compare.ts';
 import { DRIVER_COLORS, formatTime } from '../replay/presentation.ts';
 import type { ReplaySession } from '../replay/session.ts';
+import type { CanonicalSession } from '../../domain/session/schema.ts';
 import { Inspection } from './Inspection.tsx';
 import { nearestDistance, Plots } from './Plots.tsx';
 import { deltaText, distanceText } from './format.ts';
@@ -70,8 +71,22 @@ function ink(participants: Participant[], id: string) {
   return 'light-dark(var(--driver-' + name + '-light), var(--driver-' + name + '-dark))';
 }
 
-export function TelemetryWorkspace({ replay }: { replay: ReplaySession }) {
+export function TelemetryWorkspace({ replay, onInspect }: { replay: ReplaySession; onInspect(): void }) {
   const { session } = replay;
+  if (session.schemaVersion === 2) {
+    return <main className={styles.workspace} aria-label="Telemetry workspace">
+      <header className={styles.session}>
+        <div><h1>Telemetry comparison</h1><p>{session.metadata.name}</p></div>
+        <span className={styles.source}>Local historical session</span>
+      </header>
+      <p className={styles.empty} role="status">Distance-aligned comparison is unavailable without a measured centreline and positions.</p>
+      <div className={styles.swap}><button type="button" onClick={onInspect}>Inspect time-based observations</button></div>
+    </main>;
+  }
+  return <DistanceComparison session={session} />;
+}
+
+function DistanceComparison({ session }: { session: CanonicalSession }) {
   const analysis = useMemo(() => createTelemetryAnalysis(session), [session]);
   const participants = session.participants;
   const [choices, setChoices] = useState(() => {

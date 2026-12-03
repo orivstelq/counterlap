@@ -1,7 +1,8 @@
 import { createReplayEngine } from '../../domain/replay/engine.ts';
 import { createPositionEvaluator } from '../../domain/position/evaluate.ts';
+import type { Position } from '../../domain/position/evaluate.ts';
 import { validateSession } from '../../domain/session/validate.ts';
-import type { RaceEvent } from '../../domain/session/schema.ts';
+import type { RaceEvent, ValidatedSession } from '../../domain/session/schema.ts';
 
 type TimelineMarker = { timeMs: number; classification: boolean; pit: boolean; labels: string[] };
 
@@ -32,6 +33,18 @@ function markers(events: RaceEvent[], names: Map<string, string>) {
   return [...grouped.values()];
 }
 
+export function buildReplay(session: ValidatedSession) {
+  const names = new Map(session.participants.map((driver) => [driver.id, driver.name]));
+  return {
+    ok: true as const, session, engine: createReplayEngine(session),
+    positionAt: session.schemaVersion === 1 ? createPositionEvaluator(session) : (): Position => ({
+      kind: 'unavailable', reason: 'unsupported-geometry', provenanceIds: [session.circuit.unavailableProvenanceId],
+    }),
+    eventTimes: session.events.entries.map((event) => event.timeMs),
+    markers: markers(session.events.entries, names),
+  };
+}
+
 export async function prepareReplay(read: () => Promise<unknown>) {
   let raw: unknown;
   try {
@@ -45,13 +58,7 @@ export async function prepareReplay(read: () => Promise<unknown>) {
     const path = result.issue.path.join('.') || 'session';
     return { ok: false as const, message: 'Invalid Breakwater session at ' + path + '. ' + result.issue.message };
   }
-  const { session } = result;
-  const names = new Map(session.participants.map((driver) => [driver.id, driver.name]));
-  return {
-    ok: true as const, session, engine: createReplayEngine(session), positionAt: createPositionEvaluator(session),
-    eventTimes: session.events.entries.map((event) => event.timeMs),
-    markers: markers(session.events.entries, names),
-  };
+  return buildReplay(result.session);
 }
 
 export type ReplaySession = Extract<Awaited<ReturnType<typeof prepareReplay>>, { ok: true }>;

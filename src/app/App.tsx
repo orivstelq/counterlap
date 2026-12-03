@@ -4,15 +4,35 @@ import { loadBreakwater } from './replay/breakwater.ts';
 import { Workspace } from './replay/Workspace.tsx';
 import { TelemetryWorkspace } from './telemetry/TelemetryWorkspace.tsx';
 import { StrategyWorkspace } from './strategy/StrategyWorkspace.tsx';
+import { Inspector } from './inspector/Inspector.tsx';
+import type { EvidenceFocus } from './inspector/Inspector.tsx';
+import { permitsLocalImport } from './inspector/localSession.ts';
+import type { ReplaySession } from './replay/session.ts';
 import styles from './App.module.css';
 
 export function App() {
   const [appearance, setAppearance] = useState(readAppearance);
   const [loaded, setLoaded] = useState<Awaited<ReturnType<typeof loadBreakwater>> | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [workspace, setWorkspace] = useState<'replay' | 'telemetry' | 'strategy'>('replay');
+  const [workspace, setWorkspace] = useState<'replay' | 'telemetry' | 'strategy' | 'inspector'>('replay');
   const [telemetryOpened, setTelemetryOpened] = useState(false);
   const [strategyOpened, setStrategyOpened] = useState(false);
+  const [inspectorOpened, setInspectorOpened] = useState(false);
+  const [focus, setFocus] = useState<EvidenceFocus>();
+  const [selection, setSelection] = useState<{ local: ReplaySession | null; revision: number }>({ local: null, revision: 0 });
+  const active = selection.local ?? (loaded?.ok ? loaded : null);
+  const allowImport = typeof location !== 'undefined' && permitsLocalImport(import.meta.env.MODE, location.hostname);
+
+  function openInspector(evidence?: EvidenceFocus) {
+    setFocus(evidence);
+    setInspectorOpened(true);
+    setWorkspace('inspector');
+  }
+
+  function changeSession(local: ReplaySession | null) {
+    setFocus(undefined);
+    setSelection((previous) => ({ local, revision: previous.revision + 1 }));
+  }
 
   useLayoutEffect(() => {
     document.documentElement.dataset.appearance = appearance;
@@ -32,10 +52,12 @@ export function App() {
           <nav className={styles.navigation} aria-label="Analysis workspaces">
             <button type="button" aria-current={workspace === 'replay' ? 'page' : undefined}
               onClick={() => setWorkspace('replay')}>Replay</button>
-            <button type="button" disabled={!loaded?.ok} aria-current={workspace === 'telemetry' ? 'page' : undefined}
+            <button type="button" disabled={!active} aria-current={workspace === 'telemetry' ? 'page' : undefined}
               onClick={() => { setTelemetryOpened(true); setWorkspace('telemetry'); }}>Telemetry</button>
             <button type="button" aria-current={workspace === 'strategy' ? 'page' : undefined}
               onClick={() => { setStrategyOpened(true); setWorkspace('strategy'); }}>Strategy</button>
+            <button type="button" aria-current={workspace === 'inspector' ? 'page' : undefined}
+              onClick={() => openInspector()}>Inspector</button>
           </nav>
         </div>
         <label className={styles.appearance}>
@@ -51,16 +73,16 @@ export function App() {
           </select>
         </label>
       </header>
-      {loaded?.ok ? <>
-        <Activity mode={workspace === 'replay' ? 'visible' : 'hidden'}>
-          <Workspace replay={loaded} appearance={appearance} />
+      {active ? <>
+        <Activity key={'replay-' + selection.revision} mode={workspace === 'replay' ? 'visible' : 'hidden'}>
+          <Workspace replay={active} appearance={appearance} onInspect={openInspector} />
         </Activity>
-        {telemetryOpened && <Activity mode={workspace === 'telemetry' ? 'visible' : 'hidden'}>
-          <TelemetryWorkspace replay={loaded} />
+        {telemetryOpened && <Activity key={'telemetry-' + selection.revision} mode={workspace === 'telemetry' ? 'visible' : 'hidden'}>
+          <TelemetryWorkspace replay={active} onInspect={() => openInspector()} />
         </Activity>}
       </>
         : workspace === 'replay' && <main className={styles.message} aria-label="Workspace">
-          {loaded ? <>
+          {loaded && !loaded.ok ? <>
             <h1>Session unavailable</h1>
             <p role="alert">{loaded.message}</p>
             <button type="button" onClick={() => {
@@ -71,6 +93,10 @@ export function App() {
         </main>}
       {strategyOpened && <Activity mode={workspace === 'strategy' ? 'visible' : 'hidden'}>
         <StrategyWorkspace />
+      </Activity>}
+      {inspectorOpened && <Activity mode={workspace === 'inspector' ? 'visible' : 'hidden'}>
+        <Inspector replay={active} allowImport={allowImport} imported={selection.local !== null}
+          onImport={changeSession} onReturn={() => changeSession(null)} focus={focus} revision={selection.revision} />
       </Activity>}
     </div>
   );

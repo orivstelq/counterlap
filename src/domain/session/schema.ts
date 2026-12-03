@@ -109,8 +109,7 @@ function stream<T>(sample: Decoder<T>) {
   return { participantId: identifier, coverage, samples: list(sample) };
 }
 
-export const decodeSession = object({
-  schemaVersion: literal(SCHEMA_VERSION),
+const sessionFields = {
   id: identifier,
   metadata: object({ name: text, origin, sourceId: identifier }),
   durationMs: positiveInteger,
@@ -127,9 +126,62 @@ export const decodeSession = object({
       channel,
     })),
   }),
+};
+
+export const decodeSession = object({ schemaVersion: literal(SCHEMA_VERSION), ...sessionFields });
+
+function utcTimestamp(value: unknown, path: Path): string {
+  const result = text(value, path);
+  if (!/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(result)
+    || !Number.isFinite(Date.parse(result))) invalid(path, 'range', 'Expected an ISO 8601 UTC timestamp.');
+  date(result.slice(0, 10), path);
+  return result;
+}
+
+function digest(value: unknown, path: Path): string {
+  const result = text(value, path);
+  if (!/^[a-f0-9]{64}$/.test(result)) invalid(path, 'range', 'Expected a lowercase SHA-256 digest.');
+  return result;
+}
+
+const historicalDetails = object({
+  clockOriginUtc: utcTimestamp,
+  clockBasis: text,
+  completeness: object({
+    classification: choice('partial', 'unavailable'),
+    laps: choice('partial', 'unavailable'),
+    sectors: literal('unavailable'),
+    pits: literal('unavailable'),
+    currentTyres: literal('unavailable'),
+  }),
+  receipts: list(object({
+    sourceId: identifier, retrievedAtUtc: utcTimestamp, adapterVersion: text, query: text, responseSha256: digest,
+  })),
+  eventEvidence: list(object({ eventId: identifier, participantId: nullable(identifier), sourceTimeUtc: utcTimestamp })),
+  reports: list(object({
+    id: identifier, kind: choice('lap', 'pit', 'stint', 'final-result'), participantId: identifier,
+    provenanceId: identifier, sourceTimeUtc: nullable(utcTimestamp),
+    details: list(object({ label: text, value: text })),
+  })),
+  quality: list(object({ id: identifier, count: time, message: text })),
 });
 
+export const decodeHistoricalSession = object({
+  ...sessionFields,
+  schemaVersion: literal(2),
+  metadata: object({ name: text, origin: literal('historical'), sourceId: identifier }),
+  circuit: object({ id: identifier, name: text, geometry: literalNull, unavailableProvenanceId: identifier }),
+  history: historicalDetails,
+});
+
+function literalNull(value: unknown, path: Path): null {
+  if (value !== null) invalid(path, 'type', 'Schema v2 represents an unavailable circuit with null.');
+  return null;
+}
+
 export type CanonicalSession = ReturnType<typeof decodeSession>;
+export type HistoricalSession = ReturnType<typeof decodeHistoricalSession>;
+export type ValidatedSession = CanonicalSession | HistoricalSession;
 export type Coverage = ReturnType<typeof coverage>;
 export type Interval = ReturnType<typeof interval>;
 export type Provenance = ReturnType<typeof provenance>;

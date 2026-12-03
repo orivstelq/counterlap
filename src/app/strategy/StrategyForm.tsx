@@ -72,7 +72,7 @@ export function StrategyForm({
       <button type="button" onClick={onReset}>Reset to example</button>
     </header>
     <div className={styles.formBody}>
-      <p className={styles.note}>Illustrative inputs. Breakwater is a separate four-lap source session.</p>
+      <p className={styles.note}>Illustrative inputs. Strategy assumptions are independent of the loaded session.</p>
       <div className={styles.raceFields}>
         <Field fields={fields} field="assumptions.raceLaps" label="Race length (laps)" />
         <Field fields={fields} field="assumptions.pitLossMs" label="Incremental pit loss (s)" decimal />

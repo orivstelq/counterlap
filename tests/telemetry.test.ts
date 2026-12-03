@@ -11,6 +11,7 @@ const raw: unknown = JSON.parse(readFileSync(new URL('../data/synthetic/breakwat
 function checked(input = raw): CanonicalSession {
   const result = validateSession(input);
   if (!result.ok) throw new Error(JSON.stringify(result.issue));
+  if (result.session.schemaVersion !== 1) throw new Error('Expected the schema v1 test fixture.');
   return result.session;
 }
 

@@ -18,13 +18,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run test
       - run: npm run build
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.14'
+      - name: Run offline historical adapter tests
+        run: python -m unittest discover -s tests/python
       - name: Verify synthetic fixture reproducibility
         run: python tools/check_synthetic_session.py

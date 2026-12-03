@@ -14,6 +14,7 @@ const breakwater: unknown = JSON.parse(
 function validated(input: unknown = breakwater): CanonicalSession {
   const result = validateSession(input);
   if (!result.ok) throw new Error(JSON.stringify(result.issue));
+  if (result.session.schemaVersion !== 1) throw new Error('Expected the schema v1 test fixture.');
   return result.session;
 }
 

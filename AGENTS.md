@@ -11,9 +11,10 @@
 
 ## Development
 
-- Use Node.js 24, npm 11 and `npm ci` to install. Use Python 3 for future offline tools.
+- Use Node.js 24, npm 11 and `npm ci` to install. Use Python 3.14 for offline tools and tests.
 - Start with `npm run dev`. Before committing, run `npm run typecheck`,
   `npm run lint`, `npm run test` and `npm run build`.
+- Run `python3.14 -m unittest discover -s tests/python` for the offline adapter tests.
 - Keep TypeScript strict. Validate unknown input at boundaries and model missing
   data explicitly. Keep computational modules pure and deterministic.
 - Test behavior that changes, including edge cases and domain invariants. Use original

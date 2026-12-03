@@ -2,13 +2,19 @@
 
 The [replay engine](../src/domain/replay/engine.ts) exports
 `REPLAY_ENGINE_VERSION` (`1.0.0`) and `createReplayEngine(session)`. Pass the
-`CanonicalSession` returned by the canonical validator. The resulting engine
+`ValidatedSession` returned by the canonical validator. The resulting engine
 exposes `version` and `at(timeMs)`. The timestamp must be a safe integer from
 zero through `session.durationMs`, inclusive. Invalid inputs throw
 `RangeError`. Negative zero has the same result as zero.
 
 **Identical dataset + identical engine version + identical integer timestamp = identical logical race state.**
 Change the engine version when its logical evaluation semantics change.
+
+For partial historical schema v2 sessions the engine reports version `1.1.0`.
+It keeps completion totals inexact from the first tick, exposes prior rank reports
+with their observed times and leaves current tyre unavailable. Schema v1 still
+uses version `1.0.0` and its original replay semantics.
+See the [historical import guide](historical-import.md).
 
 ## State and evidence
 

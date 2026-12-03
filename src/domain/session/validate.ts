@@ -1,14 +1,14 @@
 import { field, invalid, InvalidSession, readObject } from './decode.ts';
 import type { Path, ValidationIssue } from './decode.ts';
-import { CHANNEL_UNITS, decodeSession, SCHEMA_VERSION } from './schema.ts';
-import type { CanonicalSession, Coverage, Interval, Observation, TelemetryChannel } from './schema.ts';
+import { CHANNEL_UNITS, decodeHistoricalSession, decodeSession, SCHEMA_VERSION } from './schema.ts';
+import type { CanonicalSession, Coverage, Interval, Observation, TelemetryChannel, ValidatedSession } from './schema.ts';
 import { validateTiming } from './timing.ts';
 
 export type { ValidationIssue } from './decode.ts';
-export type { CanonicalSession, Coverage, Interval, Observation, Provenance, RaceEvent, TelemetryChannel } from './schema.ts';
+export type { CanonicalSession, Coverage, Interval, Observation, Provenance, RaceEvent, TelemetryChannel, ValidatedSession } from './schema.ts';
 
 export type ValidationResult =
-  | { ok: true; session: CanonicalSession }
+  | { ok: true; session: ValidatedSession }
   | { ok: false; issue: ValidationIssue };
 
 function unique<T>(items: T[], key: (item: T) => string, path: Path, fieldName: string) {
@@ -22,7 +22,17 @@ function unique<T>(items: T[], key: (item: T) => string, path: Path, fieldName: 
 }
 
 function covers(intervals: Interval[], startMs: number, endMs = startMs): boolean {
-  return intervals.some((interval) => interval.startMs <= startMs && interval.endMs >= endMs);
+  let first = 0;
+  let last = intervals.length;
+  while (first < last) {
+    const middle = first + Math.floor((last - first) / 2);
+    const interval = intervals[middle];
+    if (!interval) return false;
+    if (interval.endMs < endMs) first = middle + 1;
+    else last = middle;
+  }
+  const interval = intervals[first];
+  return interval !== undefined && interval.startMs <= startMs;
 }
 
 function checkIntervals(intervals: Interval[], durationMs: number, path: Path) {
@@ -94,7 +104,7 @@ function validChannelValue(channel: TelemetryChannel, value: number): boolean {
   }
 }
 
-function validateRelationships(session: CanonicalSession) {
+function validateRelationships(session: ValidatedSession) {
   const { durationMs, metadata } = session;
   const sources = unique(session.sources, (source) => source.id, ['sources'], 'id');
   const primary = sources.get(metadata.sourceId);
@@ -154,8 +164,14 @@ function validateRelationships(session: CanonicalSession) {
     if (end !== durationMs) invalid(path, 'coverage', 'Coverage must extend through the end of the session.');
   }
 
-  const lengthM = circuitLength(session.circuit.geometry);
-  checkBasis(session.circuit.geometry.provenanceId, ['circuit', 'geometry', 'provenanceId'], true);
+  const geometry = session.circuit.geometry;
+  const lengthM = geometry ? circuitLength(geometry) : 0;
+  if (session.schemaVersion === 2) {
+    checkBasis(session.circuit.unavailableProvenanceId, ['circuit', 'unavailableProvenanceId'], false);
+    if (session.positions.length) invalid(['positions'], 'consistency', 'Position series require circuit geometry.');
+  } else {
+    checkBasis(session.circuit.geometry.provenanceId, ['circuit', 'geometry', 'provenanceId'], true);
+  }
 
   const participants = unique(session.participants, (p) => p.id, ['participants'], 'id');
   if (participants.size === 0) invalid(['participants'], 'range', 'A session must have at least one participant.');
@@ -168,7 +184,7 @@ function validateRelationships(session: CanonicalSession) {
 
   const { coverage, entries } = session.events;
   checkCoverage(coverage, ['events', 'coverage']);
-  unique(entries, (event) => event.id, ['events', 'entries'], 'id');
+  const events = unique(entries, (event) => event.id, ['events', 'entries'], 'id');
   let lastTime = -1;
   let lastSequence = -1;
 
@@ -185,6 +201,9 @@ function validateRelationships(session: CanonicalSession) {
     lastSequence = event.sequence;
     if (!covers(coverage.observed, time)) invalid([...path, 'timeMs'], 'coverage', 'Events must occur in observed coverage.');
     checkBasis(event.provenanceId, [...path, 'provenanceId'], true, { startMs: time, endMs: time });
+    if (session.schemaVersion === 2 && (event.type === 'pit-entry' || event.type === 'pit-exit' || event.type === 'sector-end')) {
+      invalid([...path, 'type'], 'consistency', 'Schema v2 declares sector and pit events unavailable.');
+    }
 
     if (event.type === 'classification') {
       if (event.standings.length !== participants.size) {
@@ -214,7 +233,7 @@ function validateRelationships(session: CanonicalSession) {
       }
     }
   }
-  validateTiming(entries, session.circuit.geometry.sectorEndsM.length, coverage);
+  validateTiming(entries, geometry?.sectorEndsM.length ?? 0, coverage, session.schemaVersion === 2);
 
   function checkSamples<T>(
     series: { participantId: string; coverage: Coverage; samples: T[] },
@@ -245,7 +264,7 @@ function validateRelationships(session: CanonicalSession) {
     checkSamples(series, (sample) => ({ timeMs: sample.timeMs, observation: sample.distanceM }),
       'distanceM', (value) => value >= 0 && value <= lengthM, ['positions', index]);
   }
-  if (session.positions.length !== participants.size) {
+  if (session.schemaVersion === 1 && session.positions.length !== participants.size) {
     invalid(['positions'], 'consistency', 'Expected a position series for every participant. Declare gaps for missing tracks.');
   }
 
@@ -267,6 +286,47 @@ function validateRelationships(session: CanonicalSession) {
   if (series.length !== participants.size * channels.length) {
     invalid(['telemetry', 'series'], 'consistency', 'Expected one series per participant and declared channel. Declare gaps for missing channels.');
   }
+  if (session.schemaVersion === 2) {
+    const { history } = session;
+    const milliseconds = coverage.observed.reduce((sum, item) => sum + item.endMs - item.startMs + 1, 0);
+    if (milliseconds !== new Set(entries.map((event) => event.timeMs)).size) {
+      invalid(['events', 'coverage', 'observed'], 'coverage', 'Partial event coverage may only contain event timestamp buckets.');
+    }
+    unique(history.quality, (item) => item.id, ['history', 'quality'], 'id');
+    unique(history.reports, (item) => item.id, ['history', 'reports'], 'id');
+    unique(history.receipts, (item) => item.sourceId + ':' + item.query, ['history', 'receipts'], 'query');
+    for (const [index, receipt] of history.receipts.entries()) {
+      if (!sources.has(receipt.sourceId)) invalid(['history', 'receipts', index, 'sourceId'], 'reference', 'Expected a known source identifier.');
+    }
+    for (const [index, report] of history.reports.entries()) {
+      const path = ['history', 'reports', index];
+      checkParticipant(report.participantId, [...path, 'participantId']);
+      checkBasis(report.provenanceId, [...path, 'provenanceId'], true);
+    }
+    unique(history.eventEvidence, (item) => item.eventId + ':' + (item.participantId ?? ''), ['history', 'eventEvidence'], 'eventId');
+    for (const [index, reference] of history.eventEvidence.entries()) {
+      const path = ['history', 'eventEvidence', index];
+      const event = events.get(reference.eventId);
+      if (!event) invalid([...path, 'eventId'], 'reference', 'Expected a known event identifier.');
+      if (reference.participantId !== null) checkParticipant(reference.participantId, [...path, 'participantId']);
+      if (event.type === 'classification' ? reference.participantId === null : reference.participantId !== event.participantId) {
+        invalid([...path, 'participantId'], 'consistency', 'Source timestamp must identify the event participant.');
+      }
+      const relativeMs = Date.parse(reference.sourceTimeUtc) - Date.parse(history.clockOriginUtc);
+      if (relativeMs < -1 || relativeMs > durationMs + 1
+        || (event.type === 'lap-end' ? relativeMs > event.timeMs : Math.abs(relativeMs - event.timeMs) > 1)) {
+        invalid([...path, 'sourceTimeUtc'], 'consistency', 'Source time does not support the event timestamp.');
+      }
+    }
+    for (const [family, supported] of [
+      ['classification', entries.some(({ type }) => type === 'classification')],
+      ['laps', entries.some(({ type }) => type === 'lap-start' || type === 'lap-end')],
+    ] as const) {
+      if ((history.completeness[family] === 'partial') !== supported) {
+        invalid(['history', 'completeness', family], 'consistency', 'Event family availability must match its observations.');
+      }
+    }
+  }
 }
 
 export function validateSession(input: unknown): ValidationResult {
@@ -274,10 +334,10 @@ export function validateSession(input: unknown): ValidationResult {
     const version = field(readObject(input, []), 'schemaVersion', []);
     if (typeof version !== 'number') invalid(['schemaVersion'], 'type', 'Expected an integer schema version.');
     if (!Number.isSafeInteger(version)) invalid(['schemaVersion'], 'range', 'Expected a safe integer schema version.');
-    if (version !== SCHEMA_VERSION) {
-      invalid(['schemaVersion'], 'unsupported-version', 'Only schema version ' + SCHEMA_VERSION + ' is supported.');
+    if (version !== SCHEMA_VERSION && version !== 2) {
+      invalid(['schemaVersion'], 'unsupported-version', 'Supported schema versions are 1 and 2.');
     }
-    const session = decodeSession(input, []);
+    const session = version === SCHEMA_VERSION ? decodeSession(input, []) : decodeHistoricalSession(input, []);
     validateRelationships(session);
     return { ok: true, session };
   } catch (error) {

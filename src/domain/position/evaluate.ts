@@ -2,7 +2,7 @@ import type { CanonicalSession, RaceEvent } from '../session/schema.ts';
 
 type LapTiming = Extract<RaceEvent, { type: 'lap-start' | 'lap-end' }>;
 type SampleSupport = { timeMs: number; provenanceId: string };
-type MissingReason = 'position-gap' | 'event-gap' | 'outside-samples' | 'missing-sample' | 'unsupported-crossing';
+type MissingReason = 'position-gap' | 'event-gap' | 'outside-samples' | 'missing-sample' | 'unsupported-crossing' | 'unsupported-geometry';
 
 type Crossing = { timeMs: number; lapEndId: string; lapStartId: string; provenanceIds: [string, string] };
 

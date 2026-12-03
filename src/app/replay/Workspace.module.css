@@ -55,6 +55,19 @@
   font-weight: var(--weight-semibold);
 }
 
+.evidenceButton {
+  min-block-size: var(--control-size);
+  margin-block-start: var(--space-1);
+  padding-inline: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
 .analysis {
   flex: 1;
   display: grid;

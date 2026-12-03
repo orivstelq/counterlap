@@ -12,6 +12,7 @@ const positionReasons: Record<Extract<Position, { kind: 'unavailable' }>['reason
   'outside-samples': 'Outside source samples',
   'missing-sample': 'Missing or invalid sample',
   'unsupported-crossing': 'Unsupported lap crossing',
+  'unsupported-geometry': 'Centreline unavailable',
 };
 
 export function Circuit({

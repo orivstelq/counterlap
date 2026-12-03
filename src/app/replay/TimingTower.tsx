@@ -21,9 +21,9 @@ function duration(value: number | null | undefined) {
 }
 
 export function TimingTower({
-  state, drivers, selectedId, onSelect,
+  state, drivers, selectedId, onSelect, partial = false,
 }: {
-  state: RaceState; drivers: CircuitDriver[]; selectedId: string; onSelect(id: string): void;
+  state: RaceState; drivers: CircuitDriver[]; selectedId: string; onSelect(id: string): void; partial?: boolean;
 }) {
   const report = state.participants[0]?.classification.latestReport;
   const classificationIsHistorical = Boolean(report && state.eventCoverage.latestGap
@@ -31,7 +31,7 @@ export function TimingTower({
   const selected = state.participants.find((person) => person.participantId === selectedId);
   const selectedDriver = drivers.find((person) => person.id === selectedId);
   const recentLaps = selected?.laps.history.filter((lap) => lap.completion).slice(-4) ?? [];
-  const ordered = rankedParticipants(state);
+  const ordered = partial ? state.participants : rankedParticipants(state);
   const order = ordered.map((person) => person.participantId).join(',');
   const body = useRef<HTMLTableSectionElement>(null);
   const focusedDriver = useRef<string | null>(null);
@@ -54,14 +54,15 @@ export function TimingTower({
       <header className={styles.panelHead}>
         <h2 id="tower-title">Timing tower</h2>
         <span className={styles.report}>
-          {report ? <>{classificationIsHistorical ? 'Prior report' : 'Last reported'} <b>{formatTime(report.event.timeMs)}</b></>
+          {partial ? 'Individual reports · partial coverage'
+            : report ? <>{classificationIsHistorical ? 'Prior report' : 'Last reported'} <b>{formatTime(report.event.timeMs)}</b></>
             : 'Awaiting classification'}
         </span>
       </header>
       <table className={styles.timing} aria-label="Reported race classification" role="table">
         <thead>
           <tr>
-            <th scope="col">Pos</th><th scope="col">Driver</th><th scope="col">Tyre</th>
+            <th scope="col">{partial ? 'Reported' : 'Pos'}</th><th scope="col">Driver</th><th scope="col">Tyre</th>
             <th scope="col">Lap</th><th scope="col">Last</th><th scope="col">Best</th><th scope="col">Pits</th>
           </tr>
         </thead>
@@ -74,9 +75,12 @@ export function TimingTower({
             const laps = person.laps.completed;
             const stops = person.pit.completed;
             const currentLap = person.laps.current.value;
+            const priorReport = person.classification.latestReport;
             return (
               <tr key={slot} data-selected={selectedId === driver.id} data-driver={driver.color} data-participant={driver.id}>
-                <td className={styles.rank}>{person.classification.rank.value ?? <Unavailable />}</td>
+                <td className={styles.rank}>{partial && priorReport?.rank.value != null
+                  ? <>{priorReport.rank.value}<small className={styles.driverStatus}>{formatTime(priorReport.event.timeMs)}</small></>
+                  : person.classification.rank.value ?? <Unavailable />}</td>
                 <td className={styles.driverCell}>
                   <button type="button" className={styles.driverButton} aria-pressed={selectedId === driver.id}
                     aria-label={'Select ' + driver.name} data-select-driver={driver.id}
@@ -96,7 +100,7 @@ export function TimingTower({
                 </td>
                 <td>
                   <span className={styles.mobileLabel}>Lap</span>
-                  {currentLap === null
+                  {currentLap === null || partial
                     ? <span title={laps.exact === null ? 'Observed completed laps' : 'Completed laps'}>
                       {laps.observed}{laps.exact === null ? '+' : ''}
                       <span className={styles.srOnly}>{laps.exact === null ? ' observed completed laps' : ' completed laps'}</span>
@@ -113,7 +117,7 @@ export function TimingTower({
                 </td>
                 <td>
                   <span className={styles.mobileLabel}>Pits</span>
-                  {person.pit.status.value === 'in-pit'
+                  {partial ? <Unavailable /> : person.pit.status.value === 'in-pit'
                     ? <span className={styles.inPit}>In<span className={styles.srOnly}> pit lane</span></span>
                     : <span>{stops.observed}{stops.exact === null ? '+' : ''}
                       <span className={styles.srOnly}>{stops.exact === null ? ' observed pit stops' : ' completed pit stops'}</span>

@@ -1,4 +1,4 @@
-import type { CanonicalSession, Observation, RaceEvent } from '../session/schema.ts';
+import type { CanonicalSession, Observation, RaceEvent, ValidatedSession } from '../session/schema.ts';
 import type {
   EventGap, EventReference, ObservationEvidence, ParticipantState, RaceState, ReplayValue, SourceUnavailableReason,
   Unavailable,
@@ -7,9 +7,10 @@ import type {
 export type { LapRecord, ParticipantState, PitVisit, RaceState, ReplayValue } from './state.ts';
 
 export const REPLAY_ENGINE_VERSION = '1.0.0';
+export const PARTIAL_REPLAY_ENGINE_VERSION = '1.1.0';
 
 export type ReplayEngine = {
-  readonly version: typeof REPLAY_ENGINE_VERSION;
+  readonly version: typeof REPLAY_ENGINE_VERSION | typeof PARTIAL_REPLAY_ENGINE_VERSION;
   at(timeMs: number): RaceState;
 };
 
@@ -158,8 +159,10 @@ function applyPit(
   else if (tyreChange.value !== 'unchanged') participant.tyre = { value: tyreChange.value, evidence: tyreChange.evidence };
 }
 
-export function createReplayEngine(session: CanonicalSession): ReplayEngine {
+export function createReplayEngine(session: ValidatedSession): ReplayEngine {
   const { id: sessionId, durationMs, metadata: { origin } } = session;
+  const partial = session.schemaVersion === 2;
+  const version = partial ? PARTIAL_REPLAY_ENGINE_VERSION : REPLAY_ENGINE_VERSION;
   const roster = structuredClone(session.participants.map(({ id, startingTyre }) => ({ id, startingTyre })));
   const actions = orderedActions(structuredClone(session.events.entries), structuredClone(session.events.coverage.gaps));
   const reasons = new Map<string, SourceUnavailableReason>();
@@ -174,13 +177,20 @@ export function createReplayEngine(session: CanonicalSession): ReplayEngine {
   };
 
   return {
-    version: REPLAY_ENGINE_VERSION,
+    version,
     at(timeMs) {
       if (!Number.isSafeInteger(timeMs) || timeMs < 0 || timeMs > durationMs) {
         throw new RangeError('Replay time must be a safe integer from 0 to ' + durationMs + ' ms.');
       }
 
       const participants = roster.map((person) => initialParticipant(person, read));
+      if (partial) {
+        for (const person of participants) {
+          person.laps.completed.exact = null;
+          person.pit.completed.exact = null;
+          person.tyre = notObserved();
+        }
+      }
       const byId = new Map(participants.map((person) => [person.participantId, person]));
       function participantFor(id: string): ParticipantState {
         const participant = byId.get(id);
@@ -206,7 +216,10 @@ export function createReplayEngine(session: CanonicalSession): ReplayEngine {
               rank: read(row.rank, eventEvidence(reference, row.rank.provenanceId)),
               status: read(row.status, eventEvidence(reference, row.status.provenanceId)),
             };
-            participantFor(row.participantId).classification = { rank: report.rank, status: report.status, latestReport: report };
+            const participant = participantFor(row.participantId);
+            const latestReport = partial && report.rank.value === null && report.rank.reason === 'missing'
+              ? participant.classification.latestReport : report;
+            participant.classification = { rank: report.rank, status: report.status, latestReport };
           }
         } else if ('lap' in event) {
           applyLap(participantFor(event.participantId), event, reference, read);
@@ -216,7 +229,7 @@ export function createReplayEngine(session: CanonicalSession): ReplayEngine {
       }
 
       return {
-        sessionId, origin, engineVersion: REPLAY_ENGINE_VERSION, timeMs: timeMs + 0,
+        sessionId, origin, engineVersion: version, timeMs: timeMs + 0,
         eventCoverage: { observed: latestGap === null || timeMs > latestGap.endMs, latestGap },
         participants,
       };

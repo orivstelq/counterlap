@@ -79,7 +79,7 @@ function checkLap(event: LapEvent, state: LapState, sectorCount: number, coverag
   state.latestTime = time;
 }
 
-export function validateTiming(entries: RaceEvent[], sectorCount: number, coverage: Coverage) {
+export function validateTiming(entries: RaceEvent[], sectorCount: number, coverage: Coverage, partialLaps = false) {
   const laps = new Map<string, LapState>();
   const pits = new Map<string, PitState>();
 
@@ -95,7 +95,7 @@ export function validateTiming(entries: RaceEvent[], sectorCount: number, covera
         const previousTime = state?.latestTime ?? -1;
         const previousLap = state?.lap ?? 0;
         const skippedTiming = event.lap > previousLap + 1 || (state !== undefined && state.end === null);
-        if (skippedTiming && !intersectsGap(coverage, previousTime, event.timeMs)) {
+        if (skippedTiming && !partialLaps && !intersectsGap(coverage, previousTime, event.timeMs)) {
           invalid([...path, 'lap'], 'consistency', 'Skipped laps or a missing lap end require an event coverage gap.');
         }
         state = { lap: event.lap, previousTime, latestTime: previousTime, start: null, end: null, sector: null };
