@@ -1,13 +1,16 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { Activity, useEffect, useLayoutEffect, useState } from 'react';
 import { parseAppearance, readAppearance, saveAppearance } from './appearance.ts';
 import { loadBreakwater } from './replay/breakwater.ts';
 import { Workspace } from './replay/Workspace.tsx';
+import { TelemetryWorkspace } from './telemetry/TelemetryWorkspace.tsx';
 import styles from './App.module.css';
 
 export function App() {
   const [appearance, setAppearance] = useState(readAppearance);
   const [loaded, setLoaded] = useState<Awaited<ReturnType<typeof loadBreakwater>> | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [workspace, setWorkspace] = useState<'replay' | 'telemetry'>('replay');
+  const [telemetryOpened, setTelemetryOpened] = useState(false);
 
   useLayoutEffect(() => {
     document.documentElement.dataset.appearance = appearance;
@@ -24,7 +27,12 @@ export function App() {
       <header className={styles.toolbar}>
         <div className={styles.identity}>
           <span className={styles.productName}>RaceOps</span>
-          <span className={styles.workspaceName}>Replay</span>
+          <nav className={styles.navigation} aria-label="Analysis workspaces">
+            <button type="button" aria-current={workspace === 'replay' ? 'page' : undefined}
+              onClick={() => setWorkspace('replay')}>Replay</button>
+            <button type="button" disabled={!loaded?.ok} aria-current={workspace === 'telemetry' ? 'page' : undefined}
+              onClick={() => { setTelemetryOpened(true); setWorkspace('telemetry'); }}>Telemetry</button>
+          </nav>
         </div>
         <label className={styles.appearance}>
           Appearance
@@ -39,7 +47,14 @@ export function App() {
           </select>
         </label>
       </header>
-      {loaded?.ok ? <Workspace replay={loaded} appearance={appearance} />
+      {loaded?.ok ? <>
+        <Activity mode={workspace === 'replay' ? 'visible' : 'hidden'}>
+          <Workspace replay={loaded} appearance={appearance} />
+        </Activity>
+        {telemetryOpened && <Activity mode={workspace === 'telemetry' ? 'visible' : 'hidden'}>
+          <TelemetryWorkspace replay={loaded} />
+        </Activity>}
+      </>
         : <main className={styles.message} aria-label="Workspace">
           {loaded ? <>
             <h1>Session unavailable</h1>

@@ -76,6 +76,7 @@ Reserve color for selection and meaning. Take interaction and hierarchy cues fro
 Apple Instruments, Final Cut Pro, MoTeC i2 and Linear while using original design
 and assets. Avoid gradients, glass, decorative motion and simulated window chrome.
 See the [replay workspace](docs/replay-workspace.md) for the transport and circuit behavior.
+See the [telemetry methodology](docs/telemetry-methodology.md) for lap comparison and coverage.
 
 CI runs clean install, type checking, lint, tests and a production build. Test domain
 invariants and boundary cases with original fixtures. Verify keyboard behavior,

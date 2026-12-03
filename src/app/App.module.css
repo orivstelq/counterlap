@@ -28,15 +28,32 @@
   letter-spacing: -0.025em;
 }
 
-.workspaceName {
-  color: var(--selection-text);
-  background: var(--selection-background);
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
   margin-inline-start: var(--space-2);
+}
+
+.navigation button {
+  min-block-size: 2rem;
   padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
   border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
+  cursor: pointer;
 }
+
+.navigation button[aria-current='page'], .navigation button:hover:not(:disabled) {
+  color: var(--selection-text);
+  background: var(--selection-background);
+}
+
+.navigation button:disabled { cursor: default; }
 
 .appearance {
   flex-wrap: nowrap;
