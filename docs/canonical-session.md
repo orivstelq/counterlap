@@ -119,7 +119,8 @@ Consumers must explicitly support that version before using the bundle.
 
 The original CC0-1.0 fixture is
 [data/synthetic/breakwater-race.json](../data/synthetic/breakwater-race.json).
-It stays in repository data, outside public assets. The generator uses the
+The source stays outside the `public/` directory. M3 publishes this fixture as a
+local asset in the replay build. The generator uses the
 CPython 3.14.x standard library and UTF-8 JSON with stable key ordering and LF
 line endings. Identical generator version, seed, date, lap count, and sample
 interval produce identical bytes in this environment. The output path has no

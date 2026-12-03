@@ -45,3 +45,37 @@
 :root[data-appearance='dark'] {
   color-scheme: dark;
 }
+
+:root {
+  --workspace-gutter: clamp(0.5rem, 2.3vw, 1.5rem);
+  --action: light-dark(#125ba4, #a5cdff);
+  --on-action: light-dark(#ffffff, #10243d);
+  --active-timing: light-dark(#175ea2, #91c6ff);
+  --pit-event: light-dark(#885015, #e8b56e);
+  --driver-blue-light: #155a9d;
+  --driver-blue-dark: #8ac4ff;
+  --driver-amber-light: #8d4816;
+  --driver-amber-dark: #ffbb77;
+  --driver-violet-light: #693e9d;
+  --driver-violet-dark: #d0adff;
+  --map-surface: light-dark(#eaf0f5, #141b25);
+  --map-grid-light: #dce5ee;
+  --map-grid-dark: #222e3c;
+  --map-edge-light: #657b92;
+  --map-edge-dark: #8297ac;
+  --map-road-light: #f9fbfd;
+  --map-road-dark: #33455a;
+  --map-tick-light: #506880;
+  --map-tick-dark: #9ab2cb;
+  --map-text-light: #233b55;
+  --map-text-dark: #e6effa;
+  --map-label-light: #ffffff;
+  --map-label-dark: #172431;
+  --map-on-driver-light: #ffffff;
+  --map-on-driver-dark: #102135;
+  --tyre-soft: light-dark(#a3213c, #ffa1b0);
+  --tyre-medium: light-dark(#735100, #f2d172);
+  --tyre-hard: light-dark(#46576b, #d2dce9);
+  --tyre-intermediate: light-dark(#20613c, #9bdfaf);
+  --tyre-wet: light-dark(#155b94, #8ecaff);
+}

@@ -75,6 +75,7 @@ appearances, keyboard use, visible focus, accessible contrast and reduced motion
 Reserve color for selection and meaning. Take interaction and hierarchy cues from
 Apple Instruments, Final Cut Pro, MoTeC i2 and Linear while using original design
 and assets. Avoid gradients, glass, decorative motion and simulated window chrome.
+See the [replay workspace](docs/replay-workspace.md) for the transport and circuit behavior.
 
 CI runs clean install, type checking, lint, tests and a production build. Test domain
 invariants and boundary cases with original fixtures. Verify keyboard behavior,
