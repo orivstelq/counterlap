@@ -57,6 +57,7 @@ state. Use authoritative timing and classification events and applicable rules t
 derive order and status. Geometric position serves circuit rendering only. Where
 evidence is insufficient, represent the result as unavailable. Keep gaps explicit.
 Any reconstruction must stay inside supported coverage and identify its method.
+See the [replay engine methodology](docs/replay-engine.md) for query and evidence semantics.
 
 ## Strategy model
 
