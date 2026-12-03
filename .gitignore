@@ -1,0 +1,44 @@
+# Node and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+test-results/
+playwright-report/
+.playwright-cli/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+.envrc
+*.local
+*.pem
+*.key
+/.aws/
+/.codex/
+
+# Local data (keep outside public/)
+data/local/
+data/historical/
+data/raw/
+data/cache/
+data/imports/
+local-data/
+historical-data/
+provider-cache/
+imported-sessions/
+
+# Downloaded agent skills and local installation metadata
+/.agents/skills/
+/skills-lock.json
+
+.DS_Store
