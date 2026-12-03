@@ -1,14 +1,14 @@
 """Deterministic canonical normalization from checked local response manifests."""
 from collections import Counter, defaultdict
 
-from .client import ImportProblem
+from .client import ImportProblem, VERSION
 from .provider import car_value, clock_ms, duration_ms, integer, roster, scope, session_row, text, timestamp
 
 USAGE = "OpenF1 community access for personal and educational use; local analysis only"
 LIMITS = {
     "geometry": "No supported metric centreline, geographic orientation or circuit distance.",
     "position": "Ranks are asynchronous. Each snapshot includes only ranks reported in its timestamp bucket.",
-    "timing": "Lap starts are approximate; end timestamps add the reported duration to that start.",
+    "timing": "Lap ends use approximate starts plus reported durations. Overlapping starts may be withheld.",
     "pit": "Pit reports do not establish entry and exit endpoints or incremental strategy pit loss.",
     "stint": "Reported lap ranges do not establish an exact tyre-change timestamp.",
     "final": "Final results do not supply individual finish timestamps.",
@@ -72,7 +72,7 @@ def normalize(cache, drivers):
                           coverage=intervals, limitations=list(limits), **extra))
         return key
 
-    def sample_time(value):
+    def sample_time(value, stream, *, retain_outside=False):
         try:
             source_time = timestamp(value)
         except ImportProblem:
@@ -81,7 +81,9 @@ def normalize(cache, drivers):
         time = clock_ms(source_time - origin)
         if not 0 <= time <= duration:
             counts["outside-clock"] += 1
-            return None
+            counts[f"{stream}-" + ("before-clock" if time < 0 else "after-clock")] += 1
+            if not retain_outside:
+                return None
         return time, source_time.isoformat()
 
     def participant(number):
@@ -113,49 +115,68 @@ def normalize(cache, drivers):
           ["An invalid or conflicting source value was withheld."], reason="invalid")
     basis("geometry-unavailable", "sessions", "unavailable", [], [LIMITS["geometry"]], reason="missing")
 
-    starts = defaultdict(dict)
+    candidates = defaultdict(dict)
     for number, row in records("laps"):
         lap = integer(row.get("lap_number"), 1, 1000)
         if lap is None:
             counts["invalid-lap"] += 1
             continue
-        start = sample_time(row.get("date_start"))
-        milliseconds = duration_ms(row.get("lap_duration"))
-        candidate = (start, milliseconds)
-        starts[number].setdefault(lap, set()).add(candidate)
+        raw_start = row.get("date_start")
+        raw_duration = row.get("lap_duration")
+        start = sample_time(raw_start, "lap", retain_outside=True)
+        milliseconds = duration_ms(raw_duration)
+        issue = (
+            "lap-start-missing" if raw_start is None else
+            "lap-start-invalid" if start is None else
+            "lap-start-outside-clock" if not 0 <= start[0] <= duration else
+            "lap-duration-missing" if raw_duration is None else
+            "lap-duration-invalid" if not milliseconds else
+            "lap-end-outside-clock" if start[0] + milliseconds > duration else None
+        )
+        observations = candidates[number].setdefault(lap, set())
+        record = (start, milliseconds, issue)
+        if record in observations:
+            counts["lap-duplicate"] += 1
+        observations.add(record)
 
     lap_times, end_times = [], []
-    for number, laps in sorted(starts.items()):
-        ordered = sorted(laps.items())
-        latest_end = -1
-        for index, (lap, values) in enumerate(ordered):
-            following = ordered[index + 1][1] if index + 1 < len(ordered) else set()
-            next_start = min((start[0] for start, _ in following if start is not None), default=duration)
-            safe = False
-            if len(values) == 1:
-                (start, ms), = values
-                if start is not None and ms is not None and ms > 0:
+    for number, laps in sorted(candidates.items()):
+        prior_start, prior_end = -1, -1
+        for lap, observations in sorted(laps.items()):
+            if len(observations) != 1:
+                reason = "lap-conflicting"
+            else:
+                (start, milliseconds, reason), = observations
+                if reason is None:
                     begin, source_time = start
-                    end = begin + ms
-                    safe = latest_end <= begin < end <= min(duration, next_start)
-            if not safe:
+                    end = begin + milliseconds
+                    if begin <= prior_start or end <= prior_end:
+                        reason = "lap-order-conflict"
+            if reason is not None:
+                counts[reason] += 1
                 counts["unsupported-lap-endpoint"] += 1
-                for at, observed in sorted(values, key=lambda value: str(value)):
+                for at, observed, _ in sorted(observations, key=str):
                     report("lap", number, "reported-lap", at[1] if at else None,
                            [("Lap", lap), ("Reported duration (ms)", observed), ("Replay endpoint", "Unsupported")])
                 continue
-            latest_end = end
-            for event_type, at, provenance in (("lap-start", begin, "lap-start-clock"), ("lap-end", end, "lap-end-clock")):
-                event_id = f"{event_type}-{number}-{lap}"
-                event = dict(id=event_id, type=event_type, timeMs=at, participantId=participant(number),
-                             lap=lap, provenanceId=provenance)
-                if event_type == "lap-end":
-                    event["durationMs"] = observation(ms, "reported-lap")
-                    end_times.append(end)
-                else:
-                    lap_times.append(begin)
-                events.append(event)
+
+            # Overlap can arise from the provider's approximate starts. Keep the
+            # ordered completion and its actual duration, withholding the later
+            # standalone start instead of changing either timestamp.
+            if begin < prior_end:
+                counts["lap-overlapping-start"] += 1
+            else:
+                event_id = f"lap-start-{number}-{lap}"
+                events.append(dict(id=event_id, type="lap-start", timeMs=begin, participantId=participant(number),
+                                   lap=lap, provenanceId="lap-start-clock"))
                 references.append(dict(eventId=event_id, participantId=participant(number), sourceTimeUtc=source_time))
+                lap_times.append(begin)
+            event_id = f"lap-end-{number}-{lap}"
+            events.append(dict(id=event_id, type="lap-end", timeMs=end, participantId=participant(number), lap=lap,
+                               provenanceId="lap-end-clock", durationMs=observation(milliseconds, "reported-lap")))
+            references.append(dict(eventId=event_id, participantId=participant(number), sourceTimeUtc=source_time))
+            end_times.append(end)
+            prior_start, prior_end = begin, end
     basis("lap-start-clock", "laps", "recorded", spans((t, t) for t in sorted(lap_times)), [LIMITS["timing"]])
     basis("lap-end-clock", "laps", "reconstructed", spans((t, t) for t in sorted(end_times)),
           [LIMITS["timing"]], method="Approximate source start floored to ms plus reported duration rounded to ms.")
@@ -163,7 +184,7 @@ def normalize(cache, drivers):
 
     position = defaultdict(lambda: defaultdict(set))
     for number, row in records("position"):
-        at = sample_time(row.get("date"))
+        at = sample_time(row.get("date"), "position")
         if at is not None:
             time, at_utc = at
             position[time][number].add((at_utc, integer(row.get("position"), 1, len(people))))
@@ -191,7 +212,7 @@ def normalize(cache, drivers):
           method="Group observations in integer millisecond buckets; withhold contradictory ranks and unreported rows.")
 
     for number, row in records("pit"):
-        at = sample_time(row.get("date"))
+        at = sample_time(row.get("date"), "pit")
         lane = row.get("lane_duration") if row.get("lane_duration") is not None else row.get("pit_duration")
         report("pit", number, "pit-report", at[1] if at else None, [
             ("Lap", integer(row.get("lap_number"), 1, 1000)), ("Lane traversal (ms)", duration_ms(lane)),
@@ -223,7 +244,7 @@ def normalize(cache, drivers):
         sample_buckets = defaultdict(set)
         if number in drivers:
             for _, row in records(key, number):
-                at = sample_time(row.get("date"))
+                at = sample_time(row.get("date"), "telemetry")
                 if at is not None:
                     sample_buckets[at[0]].add((car_value(row, "speed"), car_value(row, "gear")))
         for index, channel in enumerate(channels):
@@ -261,7 +282,7 @@ def normalize(cache, drivers):
         item["id"] = f"report-{index + 1}"
 
     quality = [dict(id=key, count=0, message=message) for key, message in LIMITS.items()]
-    quality.extend(dict(id=key, count=count, message={
+    messages = {
         "invalid-time": "Missing or invalid source timestamps.",
         "outside-clock": "Source timestamps outside the metadata clock interval.",
         "invalid-lap": "Lap records without a valid lap number.",
@@ -269,7 +290,21 @@ def normalize(cache, drivers):
         "rank-conflict": "Invalid, contradictory or duplicate ranks withheld.",
         "speed-unavailable": "Unavailable speed samples.",
         "gear-unavailable": "Unavailable gear samples.",
-    }[key]) for key, count in sorted(counts.items()))
+        "lap-start-missing": "Laps without a source start timestamp.",
+        "lap-start-invalid": "Laps with an invalid source start timestamp.",
+        "lap-start-outside-clock": "Laps whose source start is outside the metadata clock.",
+        "lap-duration-missing": "Laps without a reported duration.",
+        "lap-duration-invalid": "Laps without a valid positive reported duration.",
+        "lap-end-outside-clock": "Laps whose reconstructed end is outside the metadata clock.",
+        "lap-conflicting": "Lap identities with contradictory source observations.",
+        "lap-order-conflict": "Laps with non-increasing start or completion times.",
+        "lap-overlapping-start": "Standalone starts withheld because their approximate time overlaps the preceding reconstructed lap.",
+        "lap-duplicate": "Equivalent duplicate lap records collapsed.",
+    }
+    for stream in ("lap", "position", "pit", "telemetry"):
+        messages[f"{stream}-before-clock"] = f"{stream.title()} timestamps before the metadata clock."
+        messages[f"{stream}-after-clock"] = f"{stream.title()} timestamps after the metadata clock."
+    quality.extend(dict(id=key, count=count, message=messages[key]) for key, count in sorted(counts.items()))
 
     circuit = text(session.get("circuit_short_name"), "Circuit name unavailable")
     year = session["year"]
@@ -282,7 +317,8 @@ def normalize(cache, drivers):
         circuit=dict(id=f"circuit-{meeting}", name=circuit, geometry=None, unavailableProvenanceId="geometry-unavailable"),
         positions=[], events=dict(entries=events, coverage=coverage(spans((e["timeMs"], e["timeMs"]) for e in events), duration, missing)),
         telemetry=dict(channels=list(channels), series=series),
-        history=dict(clockOriginUtc=origin.isoformat(), clockBasis="Published session metadata interval in UTC; scheduled boundaries do not establish actual race start or finish.",
+        history=dict(clockOriginUtc=origin.isoformat(),
+                     clockBasis=f"Published session metadata interval in UTC, normalized by OpenF1 adapter {VERSION}. Scheduled boundaries do not establish actual race start or finish.",
                      completeness=dict(classification="partial" if position else "unavailable", laps="partial" if lap_times else "unavailable",
                                        sectors="unavailable", pits="unavailable", currentTyres="unavailable"),
                      receipts=receipts, eventEvidence=sorted(references, key=lambda item: (item["eventId"], item["participantId"])),

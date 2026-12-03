@@ -68,6 +68,23 @@
   cursor: pointer;
 }
 
+.historicalAnalysis {
+  display: grid;
+  grid-template-columns: minmax(30rem, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.historicalTransport {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 2;
+}
+
+@media (max-width: 65rem) {
+  .historicalAnalysis { grid-template-columns: minmax(0, 1fr); }
+}
+
 .analysis {
   flex: 1;
   display: grid;

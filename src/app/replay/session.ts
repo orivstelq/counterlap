@@ -6,7 +6,7 @@ import type { RaceEvent, ValidatedSession } from '../../domain/session/schema.ts
 
 type TimelineMarker = { timeMs: number; classification: boolean; pit: boolean; labels: string[] };
 
-function markers(events: RaceEvent[], names: Map<string, string>) {
+function markers(events: RaceEvent[], names: Map<string, string>, historical: boolean) {
   let previous: Map<string, string> | undefined;
   const grouped = new Map<number, TimelineMarker>();
   for (const event of events) {
@@ -19,7 +19,7 @@ function markers(events: RaceEvent[], names: Map<string, string>) {
         && !previous?.get(row.participantId)?.endsWith('/finished')).map((row) => names.get(row.participantId));
       previous = reported;
       if (!change) continue;
-      label = first ? 'Initial classification' : finishers.length
+      label = historical ? 'Asynchronous rank report' : first ? 'Initial classification' : finishers.length
         ? 'Finished · ' + finishers.join(', ') : 'Classification change';
     } else if (event.type === 'pit-entry' || event.type === 'pit-exit') {
       label = names.get(event.participantId) + (event.type === 'pit-entry' ? ' enters pits' : ' exits pits');
@@ -41,7 +41,7 @@ export function buildReplay(session: ValidatedSession) {
       kind: 'unavailable', reason: 'unsupported-geometry', provenanceIds: [session.circuit.unavailableProvenanceId],
     }),
     eventTimes: session.events.entries.map((event) => event.timeMs),
-    markers: markers(session.events.entries, names),
+    markers: markers(session.events.entries, names, session.schemaVersion === 2),
   };
 }
 

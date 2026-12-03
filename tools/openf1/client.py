@@ -7,12 +7,13 @@ import json
 from math import isfinite
 import os
 from pathlib import Path
-from ssl import SSLCertVerificationError
+from socket import gaierror
+from ssl import SSLError, SSLCertVerificationError
 from tempfile import NamedTemporaryFile
 from time import monotonic, sleep
 from urllib.parse import urlencode
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 HOST = "api.openf1.org"
 MAX_RESPONSE = 24 * 1024 * 1024
 ENDPOINTS = ("sessions", "drivers", "laps", "position", "stints", "pit", "session_result", "car_data")
@@ -22,6 +23,10 @@ LOCAL_ROOT = ROOT / "data/local/openf1"
 
 class ImportProblem(Exception):
     """A reportable import failure containing no raw response contents."""
+
+
+class TransportProblem(Exception):
+    """A sanitized transient failure, classified by transport phase."""
 
 
 def utc_now():
@@ -144,20 +149,23 @@ class Cache:
 
 
 class Client:
-    def __init__(self, *, clock=monotonic, wait=sleep, now=utc_now, connect=HTTPSConnection):
+    def __init__(self, *, clock=monotonic, wait=sleep, now=utc_now, connect=HTTPSConnection, progress=None):
         self.clock, self.wait, self.now, self.connect = clock, wait, now, connect
         self.next_request = 0
+        self.progress = progress or (lambda _message: None)
 
-    def _request(self, path):
+    def _request(self, path, label):
         delay = self.next_request - self.clock()
         if delay > 0:
             self.wait(delay)
         self.next_request = self.clock() + 2.5
         deadline = self.clock() + 90
         connection = self.connect(HOST, timeout=10)
+        phase = "connection"
         try:
             connection.connect()
             socket = connection.sock
+            phase = "HTTP headers"
             connection.request("GET", path, headers={"Accept": "application/json", "User-Agent": "RaceOps historical adapter/1"})
             with connection.getresponse() as response:
                 status = response.status
@@ -166,7 +174,10 @@ class Client:
                 length = response.getheader("Content-Length")
                 if length and (not length.isdecimal() or int(length) > MAX_RESPONSE):
                     raise ImportProblem("Response exceeds its size limit or has an invalid length.")
+                phase = "response body"
                 payload = bytearray()
+                next_bytes = 512 * 1024
+                total = f" of {length}" if length else ""
                 while True:
                     remaining = deadline - self.clock()
                     if remaining <= 0:
@@ -177,26 +188,48 @@ class Client:
                     if not chunk:
                         if length and len(payload) != int(length):
                             raise ConnectionError
+                        self.progress(f"{label}: received {len(payload)}{total} bytes.")
                         return status, None, bytes(payload)
                     payload.extend(chunk)
                     if len(payload) > MAX_RESPONSE:
                         raise ImportProblem("Response exceeds its size limit.")
+                    if len(payload) >= next_bytes:
+                        self.progress(f"{label}: received {len(payload)}{total} bytes.")
+                        next_bytes += 512 * 1024
+        except gaierror:
+            raise TransportProblem("DNS resolution failed") from None
+        except SSLCertVerificationError:
+            raise ImportProblem(f"{label}: TLS certificate verification failed.") from None
+        except SSLError:
+            raise TransportProblem("TLS handshake or connection failed") from None
+        except TimeoutError:
+            detail = "connection timeout" if phase == "connection" else f"read timeout ({phase})"
+            raise TransportProblem(detail) from None
+        except HTTPException:
+            raise TransportProblem(f"HTTP protocol error ({phase})") from None
+        except OSError:
+            raise TransportProblem(f"connection failed ({phase})") from None
         finally:
             connection.close()
 
     def get(self, cache, endpoint, driver=None, *, refresh=False):
+        label = endpoint if driver is None else f"{endpoint} (driver {driver})"
         if not refresh and cache.exists(endpoint, driver):
-            return cache.read(endpoint, driver)
+            rows, receipt = cache.read(endpoint, driver)
+            self.progress(f"{label}: cache hit ({len(rows)} records).")
+            return rows, receipt
         path = resource(endpoint, cache.session, driver)
         for attempt in range(3):
+            self.progress(f"{label}: requesting (attempt {attempt + 1}/3).")
             try:
-                status, retry_after, payload = self._request(path)
-            except SSLCertVerificationError:
-                raise ImportProblem(f"{endpoint}: TLS certificate verification failed.") from None
-            except (TimeoutError, OSError, HTTPException):
-                status, retry_after = 0, None
+                status, retry_after, payload = self._request(path, label)
+                outcome = f"HTTP {status}"
+            except TransportProblem as error:
+                status, retry_after, outcome = 0, None, str(error)
             if status == 200:
-                return cache.store(endpoint, driver, payload, self.now())
+                rows, receipt = cache.store(endpoint, driver, payload, self.now())
+                self.progress(f"{label}: cached {len(rows)} records.")
+                return rows, receipt
             if status in (401, 403):
                 raise ImportProblem(f"{endpoint}: HTTP {status}; authorized free historical access unavailable.")
             if status == 404:
@@ -204,7 +237,6 @@ class Client:
             if status not in (0, 429, 500, 502, 503, 504):
                 raise ImportProblem(f"{endpoint}: HTTP {status}; request stopped.")
             if attempt == 2:
-                outcome = f"HTTP {status}" if status else "connection or request timeout"
                 raise ImportProblem(f"{endpoint}: {outcome} after 3 attempts.")
             delay = 2 ** attempt
             if status == 429 and retry_after:
@@ -216,5 +248,7 @@ class Client:
                     raise ImportProblem(f"{endpoint}: invalid Retry-After; wait before retrying.") from None
                 if delay > 120:
                     raise ImportProblem(f"{endpoint}: Retry-After exceeds two minutes; wait before retrying.")
-            self.next_request = max(self.next_request, self.clock() + delay)
+            now = self.clock()
+            self.next_request = max(self.next_request, now + delay)
+            self.progress(f"{label}: {outcome}; retrying in {self.next_request - now:.1f}s.")
         raise AssertionError("bounded request loop")

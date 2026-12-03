@@ -34,7 +34,10 @@ with identical scope produce identical canonical bytes. The normalized example i
 The fetch command reuses checked cache entries. Use `fetch --refresh` to explicitly
 replace the current receipts. Only the fixed `https://api.openf1.org/v1/` host and
 listed endpoints are used. The client sets a 10-second socket timeout and a
-90-second response deadline. It spaces attempts at least 2.5 seconds apart per
+90-second response deadline. CLI progress shows endpoint and cache status,
+response bytes, and retry delays. Diagnostics distinguish DNS, connection, TLS,
+HTTP errors and read timeouts without logging response bodies. Ctrl+C returns
+exit status 130 and leaves completed cache entries reusable. It spaces attempts at least 2.5 seconds apart per
 process. Run a single fetch process at a time. It makes at most three attempts on
 a transient connection or server failure or HTTP 429. It honors a valid
 `Retry-After` up to two minutes and otherwise stops with instructions to wait.
@@ -88,7 +91,7 @@ values collapse. Contradictions are counted and withheld.
 | Endpoint | Canonical evidence |
 | --- | --- |
 | `sessions`, `drivers` | Session metadata and stable full roster keyed by driver number. No images or team marks are fetched. |
-| `laps` | Reported duration and approximate UTC start. An end reconstructed as start plus reported duration is retained only when ordered within the available bounds. Conflicting or unsupported laps are retained as source reports. Sector endpoints require geometry and supported sector timing. |
+| `laps` | Reported duration and approximate UTC start. A completion uses the supported source start plus reported duration. When an end overlaps the next approximate start, the later standalone start is withheld. The next completion still requires independently ordered clock evidence. Missing, contradictory, out-of-clock or non-increasing completions stay as untimed source reports. Sector endpoints require supported geometry and sector timing. |
 | `position` | Millisecond-bucket snapshots contain only directly reported ranks in that bucket. The snapshot assembly is reconstructed. Unreported rows, conflicting values and duplicate ranks remain unavailable. Status and individual finish times are unavailable. |
 | `pit` | Source reports retain lane traversal and stationary time when valid. The documented deprecated equivalent `pit_duration` is a fallback when lane duration is absent. Generic timestamps do not establish entry and exit. |
 | `stints` | Lap ranges, compound and starting age remain source reports. A lap range does not timestamp a tyre change, so current Replay tyre remains unavailable. |
@@ -108,39 +111,71 @@ Neither coverage nor sample counts measure accuracy.
 ## Inspection and verification
 
 Inspector filters field evidence by participant, stream, classification and search
-text. It displays 20 rows per page and resolves shared provenance with source,
-method and limitations. Select Speed or Gear for time-based rows even when there is
-no alignment. Coverage exposes gaps separately from observation counts. Distance
-coverage for supported synthetic lap comparisons remains in Telemetry. Strategy
-assumptions and its modeled results are independent of the active source dataset.
+text. It displays 20 rows per page and resolves shared provenance to sources,
+methods and limitations. Historical Replay uses an independently scrollable,
+roster-ordered timing table. Each prior rank has its own report time. The driver
+panel shows supported lap completions up to the cursor, with the original
+approximate start available as evidence. Its whole-session source archive is
+separate and can include later stint, pit and unsupported timing reports.
+Strategy inputs remain independent of the loaded dataset.
 
-`python3.14 -m unittest discover -s tests/python` uses fictional provider-shaped
-records and injected transports. `npm run test` uses Python 3 to normalize the
-fictional source records and checks that output with the production TypeScript
-validator. The real smoke command for session 9839 timed out on `sessions` after
-three bounded attempts on December 3, 2026. No provider responses were retrieved
-and detail requests were stopped. Historical integration with actual provider
-data remains unverified.
+Historical Telemetry displays actual speed and discrete gear samples on a
+session-relative time axis in 30-second windows. The plots show samples as dots,
+shade declared gaps, and cap drawn points at 600 per signal while exact readings
+remain available through the slider and sample buttons. The inspection readout
+distinguishes a declared gap, an unavailable source value, and a timestamp between
+samples. Speed is displayed in km/h. Distance alignment and location remain
+unavailable without supporting geometry and position data.
 
-Local verification passed 101 Vitest tests and 12 offline Python tests.
-Chrome 158 exercised local development, local production and public production
-at six viewport sizes, including 320 px with 200% text. The fictional bundle passed
-file selection, replacement, evidence inspection and return to Breakwater while
-the browser was offline. Both configurations made zero requests after their
-assets loaded. Direct development-server requests for an ignored fictional
-bundle returned HTTP 403 for both URL forms. The production data asset matched
-the regenerated Breakwater file byte-for-byte.
+### Real verification for session 9839
 
-On an Apple M2 Mac with 8 GiB RAM, Python 3.14.7 read and normalized a fictional
-cache with 10,000 car rows (20,000 canonical speed and gear samples), two drivers,
-nine events and 1,624,711 canonical bytes. Five warm-ups followed by 24 timed
-calls gave 50.4 ms median and 61.6 ms P95, excluding final JSON serialization.
-Node 24.14.1 used 15 warm-ups and 24 timed batches, averaging each batch with
-`performance.now()`. Batches contained 20 calls for Breakwater and five for the
-fictional stress input. Validation starts with parsed JSON. Inspector timings
-cover domain counts or a filtered page and exclude browser layout.
+The original smoke test timed out at session metadata on December 3, 2026.
+After the official Python 3.14 certificate installer was run, all seven timing
+endpoints were cached. The corrective pass confirmed no prior fetch was active,
+reused those caches, and retrieved the complete single HTTP response for
+driver 44's `car_data` request. No time-filtered follow-up was needed.
+The 5,576,942-byte response held 33,653 source records. Local normalization and
+the TypeScript runtime validator accepted the timing-only and telemetry bundles.
 
-| Input | Validation median / P95 | Inspector counts median / P95 | Filtered page median / P95 |
+The baseline's 578 untimed laps all had valid source starts and durations.
+Their reconstructed ends fell 1–971 ms after the following approximate start,
+with a median overlap of 51 ms. Both completions were independently ordered
+in all 578 cases. The former restriction discarded the earlier completion.
+The corrected adapter keeps both completion times and durations intact and
+withholds the later standalone start. Canonical validation requires an end-only
+completion to cite a reconstructed basis and an original start that matches its
+reported duration and completion timestamp exactly. No laps in this source had
+missing durations, missing timestamps, contradictory duplicates, out-of-clock
+lap timestamps or non-increasing completion times.
+
+All 20 original out-of-clock timestamps were position records in the same
+bucket, 3,280,233 ms before the metadata origin. They remain in the raw cache.
+The telemetry response contributed another 11,957 pre-clock records. The
+metadata origin and end were preserved.
+
+| Measure | Original timing-only | Corrected timing-only | Corrected with driver 44 |
 | --- | ---: | ---: | ---: |
-| Breakwater (163,765 bytes) | 0.711 / 0.834 ms | 0.155 / 0.232 ms | 0.129 / 0.146 ms |
-| Fictional stress input | 14.643 / 16.332 ms | 2.811 / 2.893 ms | 3.381 / 3.439 ms |
+| Participants | 20 | 20 | 20 |
+| Metadata duration (ms) | 7,200,000 | 7,200,000 | 7,200,000 |
+| Canonical events | 1,454 | 2,032 | 2,032 |
+| Observed lap completions | 578 | 1,156 | 1,156 |
+| Untimed lap reports | 578 | 0 | 0 |
+| Observed event time buckets | 1,450 | 2,004 | 2,004 |
+| Recorded evidence rows | 2,476 | 2,476 | 45,868 |
+| Reconstructed evidence rows | 876 | 1,454 | 1,454 |
+| Unavailable evidence rows | 11,293 | 11,293 | 11,293 |
+| Provenance records | 11 | 11 | 13 |
+
+Driver 44 has 21,696 available samples in each of speed and gear at timestamps
+138–5,816,037 ms. Each signal has 55 declared gaps and temporal coverage of
+5,757,097 of 7,200,001 integer clock ticks (79.96%). This is partial clock
+coverage for one driver. Timing completeness remains partial because source
+coverage does not establish all event families or a synchronized classification.
+
+Local verification passed 104 Vitest tests and 15 offline Python tests. The
+adapter tests exercise original fictional provider-shaped records with no network.
+Chrome 158 imported the actual telemetry bundle in loopback mode offline and
+verified forward and reverse Replay seeking at 0, 3,607,822 and 5,500,000 ms,
+and time-based sample and gap inspection. Light and Dark checks included keyboard
+focus, sampled AA contrast, and layouts down to 320 px at 200% text. Public
+production retained synthetic Replay, Telemetry and Strategy with import disabled.

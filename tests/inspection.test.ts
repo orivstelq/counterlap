@@ -6,6 +6,7 @@ import { createReplayEngine } from '../src/domain/replay/engine.ts';
 import { validateSession } from '../src/domain/session/validate.ts';
 import { MAX_SESSION_BYTES, permitsLocalImport, readLocalSession } from '../src/app/inspector/localSession.ts';
 import type { HistoricalSession } from '../src/domain/session/schema.ts';
+import { gapBands, neighboringSampleTime, plotSamples, sampleAt, timeWindow } from '../src/domain/telemetry/timeSamples.ts';
 
 const input = execFileSync('python3', ['tests/python/fictional_openf1.py'], {
   encoding: 'utf8', env: { ...process.env, PYTHONPATH: '.' },
@@ -28,7 +29,7 @@ describe('canonical historical bundles', () => {
       circuit: { geometry: null, unavailableProvenanceId: 'geometry-unavailable' },
       history: { completeness: { classification: 'partial', laps: 'partial', sectors: 'unavailable',
         pits: 'unavailable', currentTyres: 'unavailable' }, receipts: expect.arrayContaining([
-        expect.objectContaining({ sourceId: 'car-data-41', adapterVersion: '1.0.0' }),
+        expect.objectContaining({ sourceId: 'car-data-41', adapterVersion: '1.1.0' }),
       ]) },
     });
     expect(session.telemetry.channels.map((channel) => channel.id)).toEqual(['speed', 'gear']);
@@ -75,6 +76,22 @@ describe('canonical historical bundles', () => {
     });
     expect(nearEnd).toEqual(createReplayEngine(historical()).at(59_122));
   });
+
+  it('retains ordered end-only completions with their original start evidence and exact reported duration', () => {
+    const session = historical();
+    const race = createReplayEngine(session);
+    expect(race.at(25999).participants[1]?.laps.latestCompleted?.lap).toBe(1);
+    expect(race.at(26000).participants[1]?.laps.latestCompleted).toMatchObject({
+      lap: 2, start: null, completion: { event: { timeMs: 26000 }, durationMs: { value: 12000 } },
+    });
+    const end = session.events.entries.find((event) => event.id === 'lap-end-72-2');
+    if (end?.type !== 'lap-end') throw new Error('Expected an end-only event.');
+    end.durationMs.value = 11999;
+    expect(validateSession(session)).toMatchObject({ ok: false, issue: { code: 'consistency' } });
+    end.durationMs.value = 12000;
+    session.history.eventEvidence = session.history.eventEvidence.filter((reference) => reference.eventId !== end.id);
+    expect(validateSession(session)).toMatchObject({ ok: false, issue: { code: 'consistency' } });
+  });
 });
 
 describe('inspection calculations', () => {
@@ -89,7 +106,7 @@ describe('inspection calculations', () => {
     expect(new Set(gear.rows.map((row) => row.provenanceId)).size).toBe(1);
     expect(data.page({ stream: 'speed', classification: 'unavailable' }, 0).total).toBe(2);
     expect(data.page({ stream: 'brake' }, 0).total).toBe(0);
-    expect(data.eventCounts.get('lap-end')).toBe(3);
+    expect(data.eventCounts.get('lap-end')).toBe(4);
     expect(data.streams.filter(({ id }) => id === 'speed').map(({ count }) => count)).toEqual([5, 0]);
     expect(data.observationCounts.unavailable).toBeGreaterThan(0);
   });
@@ -113,6 +130,30 @@ describe('inspection calculations', () => {
     expect(first.total).toBe(second.total);
     expect(new Set([...first.rows, ...second.rows].map((row) => row.id)).size).toBe(2 * EVIDENCE_PAGE_SIZE);
     expect(second.rows.every((row) => row.field === 'speed (m/s)')).toBe(true);
+  });
+});
+
+describe('historical time-based telemetry', () => {
+  it('resolves exact observations, null values and temporal gaps separately', () => {
+    const streams = historical().telemetry.series.filter((series) => series.participantId === 'driver-41');
+    const speed = streams.find((series) => series.channel === 'speed');
+    const gear = streams.find((series) => series.channel === 'gear');
+    expect(sampleAt(gear, 2004)).toMatchObject({ kind: 'sample', sample: { value: { value: 0 } } });
+    expect(sampleAt(speed, 2804)).toMatchObject({ kind: 'sample', sample: { value: { value: null } } });
+    expect(sampleAt(speed, 2405)).toMatchObject({ kind: 'gap', gap: { startMs: 2405 } });
+    expect(sampleAt(speed, 2200)).toEqual({ kind: 'between' });
+    expect(sampleAt(undefined, 2200)).toEqual({ kind: 'unsupported' });
+    expect(neighboringSampleTime(streams, 2404, -1)).toBe(2004);
+    expect(neighboringSampleTime(streams, 2404, 1)).toBe(2804);
+  });
+
+  it('keeps sample rendering bounded without synthesizing samples or hiding gaps', () => {
+    const speed = historical().telemetry.series[0];
+    expect(plotSamples(speed, 2004, 5800, 2)).toMatchObject({
+      length: 5, points: [{ timeMs: 2004 }, { timeMs: 5800 }],
+    });
+    expect(gapBands(speed?.coverage, 2200, 2806)).toEqual([{ from: 2405, to: 2804 }, { from: 2805, to: 2806 }]);
+    expect(timeWindow(60_000, 60_000, 30_000)).toEqual({ from: 30_000, to: 60_000 });
   });
 });
 

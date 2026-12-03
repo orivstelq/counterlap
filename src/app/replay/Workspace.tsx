@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { Appearance } from '../appearance.ts';
 import type { EvidenceFocus } from '../inspector/Inspector.tsx';
+import { HistoricalAnalysis, HistoricalTower } from '../historical/HistoricalReplay.tsx';
 import { Circuit } from './Circuit.tsx';
 import { createPlayback } from './playback.ts';
 import { DRIVER_COLORS } from './presentation.ts';
@@ -54,6 +55,7 @@ export function Workspace({ replay, appearance, onInspect }: {
   const length = geometry?.points.at(-1)?.distanceM;
   const source = session.sources.find((item) => item.id === session.metadata.sourceId);
   const synthetic = session.metadata.origin === 'synthetic';
+  const historical = session.schemaVersion === 2;
 
   return (
     <>
@@ -77,18 +79,23 @@ export function Workspace({ replay, appearance, onInspect }: {
             }}>Inspect timing evidence</button>
           </div>
         </header>
-        <div className={styles.analysis}>
-          <TimingTower state={state} drivers={drivers} selectedId={selectedId} onSelect={setSelectedId}
-            partial={session.schemaVersion === 2} />
-          {geometry ? <Circuit circuit={{ ...circuit, geometry }} drivers={drivers} selectedId={selectedId} appearance={appearance} />
-            : <section className={styles.panel} aria-labelledby="unavailable-circuit">
-              <header className={styles.panelHead}><h2 id="unavailable-circuit">Circuit</h2></header>
-              <div className={styles.lapDetail}>
-                <p>Geometry and centreline distance are unavailable for this session. Reported ranks and supported lap times are available in the timing tower.</p>
-              </div>
-            </section>}
-        </div>
-        <Timeline playback={playback} timeMs={timeMs} speed={speed} playing={playing} durationMs={durationMs} markers={markers} />
+        {historical ? <>
+          <div className={styles.historicalAnalysis}>
+            <HistoricalTower state={state} roster={participants} selectedId={selectedId} onSelect={setSelectedId} />
+            <HistoricalAnalysis session={session} key={selectedId}
+              person={state.participants.find((person) => person.participantId === selectedId)}
+              name={participants.find((person) => person.id === selectedId)?.name ?? ''} />
+          </div>
+          <div className={styles.historicalTransport}>
+            <Timeline playback={playback} timeMs={timeMs} speed={speed} playing={playing} durationMs={durationMs} markers={markers} historical />
+          </div>
+        </> : <>
+          <div className={styles.analysis}>
+            <TimingTower state={state} drivers={drivers} selectedId={selectedId} onSelect={setSelectedId} />
+            <Circuit circuit={session.circuit} drivers={drivers} selectedId={selectedId} appearance={appearance} />
+          </div>
+          <Timeline playback={playback} timeMs={timeMs} speed={speed} playing={playing} durationMs={durationMs} markers={markers} />
+        </>}
       </main>
       <footer className={styles.statusbar}>
         <span><b>{source?.license}</b> dataset</span>

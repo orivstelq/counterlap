@@ -5,10 +5,11 @@ import type { ReplaySession } from './session.ts';
 import styles from './Workspace.module.css';
 
 export function Timeline({
-  playback, timeMs, playing, speed, durationMs, markers,
+  playback, timeMs, playing, speed, durationMs, markers, historical = false,
 }: {
   playback: Playback; timeMs: number; playing: boolean; speed: number;
   durationMs: number; markers: ReplaySession['markers'];
+  historical?: boolean;
 }) {
   const elapsed = formatTime(timeMs);
   const total = formatTime(durationMs);
@@ -16,7 +17,9 @@ export function Timeline({
     <section className={styles.panel} aria-labelledby="timeline-title">
       <header className={styles.panelHead}>
         <h2 id="timeline-title">Replay timeline</h2>
-        <div className={styles.markerKey}><span>Classification</span><span>Pit event</span></div>
+        <div className={styles.markerKey}>
+          {historical ? <span>Rank report</span> : <><span>Classification</span><span>Pit event</span></>}
+        </div>
       </header>
       <div className={styles.timelineBody}>
         <div className={styles.scrubTrack}>

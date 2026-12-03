@@ -38,7 +38,7 @@ def main(argv=None):
         cache = Cache(args.session_key)
         drivers = sorted(args.driver)
         if args.command == "fetch":
-            fetch(cache, drivers, args.refresh, Client())
+            fetch(cache, drivers, args.refresh, Client(progress=lambda message: print(message, file=sys.stderr, flush=True)))
             print(f"Historical cache ready for session {cache.session}. Telemetry driver scopes: {len(drivers)}.")
         else:
             from .normalize import normalize
@@ -50,6 +50,9 @@ def main(argv=None):
                 raise ImportProblem("Normalized session exceeds the browser's 24 MiB limit. Select fewer drivers.")
             atomic_write(path, payload)
             print(f"Canonical session ready at {path.relative_to(ROOT)}.")
+    except KeyboardInterrupt:
+        print("OpenF1 import cancelled. Completed cache entries are reusable.", file=sys.stderr)
+        return 130
     except (ImportProblem, OSError) as error:
         message = str(error) if isinstance(error, ImportProblem) else "Unable to read or write the local cache."
         print(f"OpenF1 import: {message}", file=sys.stderr)

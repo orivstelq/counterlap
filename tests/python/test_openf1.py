@@ -1,14 +1,18 @@
 from datetime import timedelta
 from email.utils import format_datetime
 import json
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
+from socket import gaierror
+from ssl import SSLCertVerificationError
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from fictional_openf1 import MEETING, NOW, SESSION, SESSION_ROW, cached, generated, records, row
+from fictional_openf1 import MEETING, NOW, SESSION, SESSION_ROW, at, cached, generated, records, row
 from tools.openf1 import client, provider
-from tools.openf1.__main__ import fetch
+from tools.openf1.__main__ import fetch, main
 from tools.openf1.normalize import normalize
 
 
@@ -100,6 +104,33 @@ class CacheAndTransportTests(unittest.TestCase):
             network.adapter().get(self.cache, "drivers")
         self.assertEqual(len(network.calls), 3)
         self.assertFalse(self.cache.exists("drivers", None))
+
+    def test_progress_reports_safe_cache_bytes_dns_and_read_failures(self):
+        payload = b'[{"message":"keep-response-private"}]'
+        network = Transport([gaierror("hidden resolver info"), TimeoutError("hidden read info"), reply(payload)])
+        adapter = network.adapter()
+        messages = []
+        adapter.progress = messages.append
+        adapter.get(self.cache, "sessions")
+        adapter.get(self.cache, "sessions")
+        self.assertTrue(any("DNS resolution failed; retrying" in message for message in messages))
+        self.assertTrue(any("read timeout (HTTP headers); retrying" in message for message in messages))
+        self.assertIn(f"sessions: received {len(payload)} bytes.", messages)
+        self.assertIn("sessions: cache hit (1 records).", messages)
+        self.assertNotIn("private", " ".join(messages))
+        self.assertNotIn("hidden", " ".join(messages))
+        failure = Transport([SSLCertVerificationError("certificate internals")])
+        with self.assertRaisesRegex(client.ImportProblem, "TLS certificate verification failed"):
+            failure.adapter().get(self.cache, "drivers")
+        self.assertEqual(len(failure.calls), 1)
+
+    def test_cli_cancellation_leaves_completed_cache_reusable(self):
+        self.cache.store("sessions", None, b"[]", NOW)
+        output = StringIO()
+        with patch("tools.openf1.__main__.fetch", side_effect=KeyboardInterrupt), redirect_stderr(output):
+            self.assertEqual(main(["fetch", str(SESSION)]), 130)
+        self.assertIn("Completed cache entries are reusable", output.getvalue())
+        self.assertEqual(self.cache.read("sessions")[0], [])
 
     def test_terminal_http_errors_are_not_retried_and_redirects_are_refused(self):
         for status in (302, 401, 403, 404):
@@ -199,8 +230,35 @@ class NormalizationTests(unittest.TestCase):
         self.assertEqual(events["lap-start-41-1"]["timeMs"], 2000)
         self.assertEqual(events["lap-end-41-1"]["timeMs"], 14400)
         self.assertEqual(events["lap-end-41-1"]["durationMs"]["value"], 12400)
-        self.assertNotIn("lap-end-72-1", events)
-        self.assertTrue(any(r["kind"] == "lap" and r["participantId"] == "driver-72" for r in session["history"]["reports"]))
+        self.assertEqual(events["lap-end-72-1"]["timeMs"], 15999)
+        self.assertNotIn("lap-start-72-2", events)
+        self.assertEqual(events["lap-end-72-2"]["timeMs"], 26000)
+        self.assertEqual(events["lap-end-72-2"]["durationMs"]["value"], 12000)
+        counts = {item["id"]: item["count"] for item in session["history"]["quality"]}
+        self.assertEqual(counts["lap-overlapping-start"], 1)
+        self.assertNotIn("unsupported-lap-endpoint", counts)
+
+    def test_missing_conflicting_and_unordered_laps_stay_untimed(self):
+        source = records()
+        source["laps", None] += [
+            row(41, lap_number=3, date_start=None, lap_duration=7),
+            row(41, lap_number=4, date_start="invalid", lap_duration=7),
+            row(41, lap_number=5, date_start=at("31"), lap_duration=None),
+            row(41, lap_number=6, date_start=at("33"), lap_duration=0),
+            row(41, lap_number=7, date_start=at("33"), lap_duration=9),
+            row(41, lap_number=7, date_start=at("33"), lap_duration=10),
+            row(41, lap_number=8, date_start=at("20"), lap_duration=1),
+            row(41, lap_number=9, date_start=at("55"), lap_duration=10),
+            row(41, lap_number=10, date_start="2025-02-02T11:59:50+00:00", lap_duration=1),
+        ]
+        session = json.loads(generated(source))
+        counts = {item["id"]: item["count"] for item in session["history"]["quality"]}
+        self.assertEqual(counts["unsupported-lap-endpoint"], 8)
+        for reason in ("start-missing", "start-invalid", "duration-missing", "duration-invalid", "conflicting",
+                       "order-conflict", "end-outside-clock", "start-outside-clock"):
+            self.assertEqual(counts["lap-" + reason], 1)
+        self.assertEqual(counts["lap-before-clock"], 1)
+        self.assertEqual(sum(event["type"] == "lap-end" for event in session["events"]["entries"]), 4)
 
     def test_ranks_reports_and_sample_semantics(self):
         session = json.loads(generated())

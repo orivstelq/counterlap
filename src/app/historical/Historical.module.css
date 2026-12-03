@@ -1,0 +1,139 @@
+.panel {
+  min-inline-size: 0;
+  background: var(--surface-primary);
+  border: 1px solid var(--separator);
+  border-radius: var(--control-radius);
+  overflow-wrap: anywhere;
+}
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-secondary);
+  border-block-end: 1px solid var(--separator);
+}
+.panelHead h2, .historyBody h3 { margin: 0; font-size: var(--text-body); }
+.panelHead span, .towerNote, .historyBody p, .number, .rankReport time, .scaleLabels, .axisLabel, .metrics dt {
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+}
+.scrollTable {
+  max-block-size: clamp(11rem, calc(100dvh - 24rem), 26rem);
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.tower { border-collapse: separate; border-spacing: 0; inline-size: 100%; table-layout: fixed; }
+.tower :is(th, td) {
+  padding: var(--space-1) var(--space-2);
+  border-block-end: 1px solid var(--separator);
+  text-align: start;
+  font-size: var(--text-small);
+}
+.tower th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+.tower th:nth-child(1) { inline-size: 34%; }
+.tower th:nth-child(2) { inline-size: 24%; }
+.tower th:nth-child(3) { inline-size: 10%; }
+.tower td:first-child { padding: 0; }
+.tower tr[data-selected='true'] { background: var(--selection-background); color: var(--selection-text); }
+.tower button {
+  min-block-size: 2rem;
+  inline-size: 100%;
+  padding: var(--space-1) var(--space-2);
+  display: block;
+  text-align: start;
+  overflow-wrap: anywhere;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+.tower button:focus-visible { outline-offset: -2px; }
+.rankReport { display: flex; flex-wrap: wrap; gap: 0 var(--space-1); align-items: baseline; }
+.rankReport time { white-space: nowrap; }
+.mobileLabel { display: none; }
+.towerNote { padding: var(--space-2) var(--space-3); margin: 0; }
+.historyBody { display: grid; gap: var(--space-2); padding: var(--space-3); }
+.historyBody p { margin: 0; }
+.historyBody button, .historyBody select, .telemetryBody :is(button, select, input, output) {
+  min-block-size: var(--control-size);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font: inherit;
+}
+.lapPlot { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-2); }
+.scaleLabels { display: flex; flex-direction: column; justify-content: space-between; text-align: end; white-space: nowrap; }
+.axisLabel { grid-column: 2; text-align: center; }
+.plot { display: block; inline-size: 100%; block-size: 5rem; background: var(--background); }
+.gridline { fill: none; stroke: var(--border); stroke-width: 1; }
+.point { fill: none; stroke: var(--active-timing); stroke-width: 3; stroke-linecap: round; }
+.lapSelection, .metrics, .actions { display: flex; align-items: end; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.lapSelection label { display: grid; gap: var(--space-1); font-size: var(--text-small); }
+.metrics { align-items: start; margin: 0; }
+.metrics dd { margin: 0; font-weight: var(--weight-semibold); }
+.reports { border-block: 1px solid var(--separator); padding-block: var(--space-2); }
+.reports summary { cursor: pointer; font-weight: var(--weight-semibold); }
+.reports :is(p, details, .actions) { margin-block-start: var(--space-2); }
+.reports details { border-top: 1px solid var(--separator); padding-block-start: var(--space-2); }
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 65rem) {
+  .scrollTable { max-block-size: min(38dvh, 21rem); }
+}
+@media (max-width: 38rem) {
+  .tower, .tower tbody { display: block; }
+  .tower thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tower tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block-end: 1px solid var(--separator);
+  }
+  .tower td { border: 0; }
+  .tower td:first-child { grid-column: span 2; }
+  .tower td:nth-child(2) { grid-column: auto; }
+  .mobileLabel { display: block; color: var(--text-secondary); }
+  .rankReport time { white-space: normal; }
+}
+@media (max-width: 23rem) {
+  .tower tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tower td:first-child { grid-column: span 2; }
+  .scaleLabels { white-space: normal; }
+}
+.telemetryBody { display: grid; gap: var(--space-2); padding: var(--space-3); }
+.telemetryBody :is(h3, p, dl) { margin: 0; }
+.telemetryBody :is(p, small, dt, label), .laneHeader span, .timeAxis { color: var(--text-secondary); font-size: var(--text-small); }
+.telemetryBody label { display: grid; gap: var(--space-1); min-inline-size: 0; }
+.telemetryBody input[type='range'] { inline-size: 100%; padding-inline: 0; accent-color: var(--active-timing); }
+.lane { padding-block: var(--space-2); border-block-start: 1px solid var(--separator); }
+.lane .lapPlot { grid-template-columns: 4ch minmax(0, 1fr); }
+.laneHeader, .timeAxis { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.laneHeader { margin-block-end: var(--space-1); }
+.laneHeader h3, .telemetryBody h3 { font-size: var(--text-body); }
+.laneHeader span { font-weight: var(--weight-medium); }
+.gap { fill: var(--selection-background); }
+.cursor { stroke: var(--text-primary); stroke-width: 1; }
+.readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--space-2); }
+.readings > div { padding: var(--space-2); background: var(--surface-secondary); border: 1px solid var(--separator); }
+.readings dd { display: grid; gap: var(--space-1); margin: 0; }
+.readings dd span { color: var(--text-secondary); font-size: var(--text-small); }

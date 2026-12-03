@@ -35,6 +35,13 @@ function covers(intervals: Interval[], startMs: number, endMs = startMs): boolea
   return interval !== undefined && interval.startMs <= startMs;
 }
 
+function relativeSourceMs(source: string, origin: string): number {
+  // Date.parse drops fractional digits beyond milliseconds. Compare the remainders
+  // separately so the floor stays exact at millisecond boundaries.
+  const remainder = (time: string) => (time.match(/\.(\d+)/)?.[1] ?? '').padEnd(6, '0').slice(3);
+  return Date.parse(source) - Date.parse(origin) - (remainder(source) < remainder(origin) ? 1 : 0);
+}
+
 function checkIntervals(intervals: Interval[], durationMs: number, path: Path) {
   let previousEnd = -1;
   for (const [index, { startMs, endMs }] of intervals.entries()) {
@@ -304,6 +311,7 @@ function validateRelationships(session: ValidatedSession) {
       checkBasis(report.provenanceId, [...path, 'provenanceId'], true);
     }
     unique(history.eventEvidence, (item) => item.eventId + ':' + (item.participantId ?? ''), ['history', 'eventEvidence'], 'eventId');
+    const completionReferences = new Map<string, number>();
     for (const [index, reference] of history.eventEvidence.entries()) {
       const path = ['history', 'eventEvidence', index];
       const event = events.get(reference.eventId);
@@ -312,10 +320,22 @@ function validateRelationships(session: ValidatedSession) {
       if (event.type === 'classification' ? reference.participantId === null : reference.participantId !== event.participantId) {
         invalid([...path, 'participantId'], 'consistency', 'Source timestamp must identify the event participant.');
       }
-      const relativeMs = Date.parse(reference.sourceTimeUtc) - Date.parse(history.clockOriginUtc);
-      if (relativeMs < -1 || relativeMs > durationMs + 1
-        || (event.type === 'lap-end' ? relativeMs > event.timeMs : Math.abs(relativeMs - event.timeMs) > 1)) {
+      const relativeMs = relativeSourceMs(reference.sourceTimeUtc, history.clockOriginUtc);
+      if (relativeMs < 0 || relativeMs > durationMs
+        || (event.type === 'lap-end' ? relativeMs > event.timeMs : relativeMs !== event.timeMs)) {
         invalid([...path, 'sourceTimeUtc'], 'consistency', 'Source time does not support the event timestamp.');
+      }
+      if (event.type === 'lap-end') completionReferences.set(event.id, relativeMs);
+    }
+    const standaloneStarts = new Set(entries.flatMap((event) => event.type === 'lap-start'
+      ? [event.participantId + ':' + event.lap] : []));
+    for (const [index, event] of entries.entries()) {
+      if (event.type !== 'lap-end' || standaloneStarts.has(event.participantId + ':' + event.lap)) continue;
+      const start = completionReferences.get(event.id);
+      if (start === undefined || event.durationMs.value === null || start + event.durationMs.value !== event.timeMs
+        || provenance.get(event.provenanceId)?.classification !== 'reconstructed') {
+        invalid(['events', 'entries', index], 'consistency',
+          'A historical completion without a standalone start requires reconstructed clock evidence and a matching reported duration.');
       }
     }
     for (const [family, supported] of [

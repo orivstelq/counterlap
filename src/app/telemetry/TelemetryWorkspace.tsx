@@ -5,6 +5,7 @@ import type { TelemetryLap } from '../../domain/telemetry/compare.ts';
 import { DRIVER_COLORS, formatTime } from '../replay/presentation.ts';
 import type { ReplaySession } from '../replay/session.ts';
 import type { CanonicalSession } from '../../domain/session/schema.ts';
+import { HistoricalTelemetry } from '../historical/HistoricalTelemetry.tsx';
 import { Inspection } from './Inspection.tsx';
 import { nearestDistance, Plots } from './Plots.tsx';
 import { deltaText, distanceText } from './format.ts';
@@ -80,7 +81,7 @@ export function TelemetryWorkspace({ replay, onInspect }: { replay: ReplaySessio
         <span className={styles.source}>Local historical session</span>
       </header>
       <p className={styles.empty} role="status">Distance-aligned comparison is unavailable without a measured centreline and positions.</p>
-      <div className={styles.swap}><button type="button" onClick={onInspect}>Inspect time-based observations</button></div>
+      <HistoricalTelemetry session={session} onInspect={onInspect} />
     </main>;
   }
   return <DistanceComparison session={session} />;

@@ -29,7 +29,7 @@ function checkDuration(value: number | null, start: number | null, end: number, 
   }
 }
 
-function checkLap(event: LapEvent, state: LapState, sectorCount: number, coverage: Coverage, path: Path) {
+function checkLap(event: LapEvent, state: LapState, sectorCount: number, coverage: Coverage, path: Path, partialLaps: boolean) {
   if (state.end !== null) invalid([...path, 'lap'], 'order', 'No further timing events can follow a lap end for that lap.');
   const time = event.timeMs;
 
@@ -38,7 +38,8 @@ function checkLap(event: LapEvent, state: LapState, sectorCount: number, coverag
     if (state.sector !== null) invalid(path, 'order', 'Lap start must precede its sector timings.');
     state.start = time;
   } else {
-    if (state.start === null && !intersectsGap(coverage, state.previousTime, time)) {
+    if (state.start === null && !(partialLaps && event.type === 'lap-end')
+      && !intersectsGap(coverage, state.previousTime, time)) {
       invalid(path, 'consistency', 'Timing without a lap start requires an earlier event coverage gap.');
     }
     if (event.durationMs.value !== null && event.durationMs.value > time) {
@@ -101,7 +102,7 @@ export function validateTiming(entries: RaceEvent[], sectorCount: number, covera
         state = { lap: event.lap, previousTime, latestTime: previousTime, start: null, end: null, sector: null };
         laps.set(event.participantId, state);
       }
-      checkLap(event, state, sectorCount, coverage, path);
+      checkLap(event, state, sectorCount, coverage, path, partialLaps);
       continue;
     }
 
