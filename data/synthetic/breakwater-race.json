@@ -1,0 +1,7193 @@
+{
+  "circuit": {
+    "geometry": {
+      "points": [
+        {
+          "distanceM": 0,
+          "xM": 0,
+          "yM": 0
+        },
+        {
+          "distanceM": 320,
+          "xM": 320,
+          "yM": 0
+        },
+        {
+          "distanceM": 420,
+          "xM": 400,
+          "yM": 60
+        },
+        {
+          "distanceM": 580,
+          "xM": 400,
+          "yM": 220
+        },
+        {
+          "distanceM": 730,
+          "xM": 280,
+          "yM": 310
+        },
+        {
+          "distanceM": 930,
+          "xM": 80,
+          "yM": 310
+        },
+        {
+          "distanceM": 1030,
+          "xM": 0,
+          "yM": 250
+        },
+        {
+          "distanceM": 1280,
+          "xM": 0,
+          "yM": 0
+        }
+      ],
+      "provenanceId": "geometry",
+      "sectorEndsM": [
+        420,
+        930,
+        1280
+      ]
+    },
+    "id": "breakwater",
+    "name": "Breakwater Test Circuit"
+  },
+  "durationMs": 145908,
+  "events": {
+    "coverage": {
+      "gaps": [],
+      "observed": [
+        {
+          "endMs": 145908,
+          "startMs": 0
+        }
+      ]
+    },
+    "entries": [
+      {
+        "id": "arden-lap-1-start",
+        "lap": 1,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 0,
+        "timeMs": 0,
+        "type": "lap-start"
+      },
+      {
+        "id": "ivo-lap-1-start",
+        "lap": 1,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 0,
+        "type": "lap-start"
+      },
+      {
+        "id": "mira-lap-1-start",
+        "lap": 1,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 0,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-0",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 0,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 10868
+        },
+        "id": "arden-lap-1-sector-1",
+        "lap": 1,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 10868,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 11469
+        },
+        "id": "mira-lap-1-sector-1",
+        "lap": 1,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 11469,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 11571
+        },
+        "id": "ivo-lap-1-sector-1",
+        "lap": 1,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 11571,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 12785
+        },
+        "id": "arden-lap-1-sector-2",
+        "lap": 1,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 23653,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13355
+        },
+        "id": "mira-lap-1-sector-2",
+        "lap": 1,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 24824,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13657
+        },
+        "id": "ivo-lap-1-sector-2",
+        "lap": 1,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 25228,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9019
+        },
+        "id": "arden-lap-1-sector-3",
+        "lap": 1,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 32672,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 32672
+        },
+        "id": "arden-lap-1-end",
+        "lap": 1,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 32672,
+        "type": "lap-end"
+      },
+      {
+        "id": "arden-lap-2-start",
+        "lap": 2,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 32672,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-32672",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 32672,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9471
+        },
+        "id": "mira-lap-1-sector-3",
+        "lap": 1,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 34295,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 34295
+        },
+        "id": "mira-lap-1-end",
+        "lap": 1,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 34295,
+        "type": "lap-end"
+      },
+      {
+        "id": "mira-lap-2-start",
+        "lap": 2,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 34295,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-34295",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 34295,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9354
+        },
+        "id": "ivo-lap-1-sector-3",
+        "lap": 1,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 34582,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 34582
+        },
+        "id": "ivo-lap-1-end",
+        "lap": 1,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 34582,
+        "type": "lap-end"
+      },
+      {
+        "id": "ivo-lap-2-start",
+        "lap": 2,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 34582,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-34582",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 34582,
+        "type": "classification"
+      },
+      {
+        "id": "arden-lap-2-pit-entry",
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 0,
+        "timeMs": 37430,
+        "type": "pit-entry"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 11671
+        },
+        "id": "mira-lap-2-sector-1",
+        "lap": 2,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 45966,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 11821
+        },
+        "id": "ivo-lap-2-sector-1",
+        "lap": 2,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 46403,
+        "type": "sector-end"
+      },
+      {
+        "entryEventId": {
+          "provenanceId": "clock",
+          "value": "arden-lap-2-pit-entry"
+        },
+        "id": "arden-lap-2-pit-exit",
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 0,
+        "timeMs": 49430,
+        "type": "pit-exit",
+        "tyreChange": {
+          "provenanceId": "clock",
+          "value": "hard"
+        }
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 20987
+        },
+        "id": "arden-lap-2-sector-1",
+        "lap": 2,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 53659,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13662
+        },
+        "id": "mira-lap-2-sector-2",
+        "lap": 2,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 59628,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13568
+        },
+        "id": "ivo-lap-2-sector-2",
+        "lap": 2,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 59971,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13062
+        },
+        "id": "arden-lap-2-sector-2",
+        "lap": 2,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 66721,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9219
+        },
+        "id": "mira-lap-2-sector-3",
+        "lap": 2,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 68847,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 34552
+        },
+        "id": "mira-lap-2-end",
+        "lap": 2,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 68847,
+        "type": "lap-end"
+      },
+      {
+        "id": "mira-lap-3-start",
+        "lap": 3,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 68847,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-68847",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 68847,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9301
+        },
+        "id": "ivo-lap-2-sector-3",
+        "lap": 2,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 69272,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 34690
+        },
+        "id": "ivo-lap-2-end",
+        "lap": 2,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 69272,
+        "type": "lap-end"
+      },
+      {
+        "id": "ivo-lap-3-start",
+        "lap": 3,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 69272,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-69272",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 69272,
+        "type": "classification"
+      },
+      {
+        "id": "mira-lap-3-pit-entry",
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 0,
+        "timeMs": 73751,
+        "type": "pit-entry"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9201
+        },
+        "id": "arden-lap-2-sector-3",
+        "lap": 2,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 75922,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 43250
+        },
+        "id": "arden-lap-2-end",
+        "lap": 2,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 75922,
+        "type": "lap-end"
+      },
+      {
+        "id": "arden-lap-3-start",
+        "lap": 3,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 75922,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-75922",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 75922,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 11613
+        },
+        "id": "ivo-lap-3-sector-1",
+        "lap": 3,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 80885,
+        "type": "sector-end"
+      },
+      {
+        "entryEventId": {
+          "provenanceId": "clock",
+          "value": "mira-lap-3-pit-entry"
+        },
+        "id": "mira-lap-3-pit-exit",
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 0,
+        "timeMs": 84251,
+        "type": "pit-exit",
+        "tyreChange": {
+          "provenanceId": "clock",
+          "value": "medium"
+        }
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 10917
+        },
+        "id": "arden-lap-3-sector-1",
+        "lap": 3,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 86839,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 19763
+        },
+        "id": "mira-lap-3-sector-1",
+        "lap": 3,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 88610,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13739
+        },
+        "id": "ivo-lap-3-sector-2",
+        "lap": 3,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 94624,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13386
+        },
+        "id": "arden-lap-3-sector-2",
+        "lap": 3,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 100225,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13324
+        },
+        "id": "mira-lap-3-sector-2",
+        "lap": 3,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 101934,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9782
+        },
+        "id": "ivo-lap-3-sector-3",
+        "lap": 3,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 104406,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 35134
+        },
+        "id": "ivo-lap-3-end",
+        "lap": 3,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 104406,
+        "type": "lap-end"
+      },
+      {
+        "id": "ivo-lap-4-start",
+        "lap": 4,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 104406,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-104406",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 104406,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9302
+        },
+        "id": "arden-lap-3-sector-3",
+        "lap": 3,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 109527,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 33605
+        },
+        "id": "arden-lap-3-end",
+        "lap": 3,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 109527,
+        "type": "lap-end"
+      },
+      {
+        "id": "arden-lap-4-start",
+        "lap": 4,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 109527,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-109527",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 109527,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9289
+        },
+        "id": "mira-lap-3-sector-3",
+        "lap": 3,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 111223,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 42376
+        },
+        "id": "mira-lap-3-end",
+        "lap": 3,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 111223,
+        "type": "lap-end"
+      },
+      {
+        "id": "mira-lap-4-start",
+        "lap": 4,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "timeMs": 111223,
+        "type": "lap-start"
+      },
+      {
+        "id": "classification-111223",
+        "provenanceId": "clock",
+        "sequence": 3,
+        "standings": [
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 111223,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 11293
+        },
+        "id": "ivo-lap-4-sector-1",
+        "lap": 4,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 115699,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 11008
+        },
+        "id": "arden-lap-4-sector-1",
+        "lap": 4,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 120535,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 11625
+        },
+        "id": "mira-lap-4-sector-1",
+        "lap": 4,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 1,
+        "sequence": 0,
+        "timeMs": 122848,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13716
+        },
+        "id": "ivo-lap-4-sector-2",
+        "lap": 4,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 129415,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 12970
+        },
+        "id": "arden-lap-4-sector-2",
+        "lap": 4,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 133505,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 13330
+        },
+        "id": "mira-lap-4-sector-2",
+        "lap": 4,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 2,
+        "sequence": 0,
+        "timeMs": 136178,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9356
+        },
+        "id": "ivo-lap-4-sector-3",
+        "lap": 4,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 138771,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 34365
+        },
+        "id": "ivo-lap-4-end",
+        "lap": 4,
+        "participantId": "ivo",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 138771,
+        "type": "lap-end"
+      },
+      {
+        "id": "classification-138771",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "standings": [
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "finished"
+            }
+          },
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 138771,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9623
+        },
+        "id": "arden-lap-4-sector-3",
+        "lap": 4,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 143128,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 33601
+        },
+        "id": "arden-lap-4-end",
+        "lap": 4,
+        "participantId": "arden",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 143128,
+        "type": "lap-end"
+      },
+      {
+        "id": "classification-143128",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "standings": [
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "finished"
+            }
+          },
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "finished"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "running"
+            }
+          }
+        ],
+        "timeMs": 143128,
+        "type": "classification"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 9730
+        },
+        "id": "mira-lap-4-sector-3",
+        "lap": 4,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sector": 3,
+        "sequence": 0,
+        "timeMs": 145908,
+        "type": "sector-end"
+      },
+      {
+        "durationMs": {
+          "provenanceId": "elapsed",
+          "value": 34685
+        },
+        "id": "mira-lap-4-end",
+        "lap": 4,
+        "participantId": "mira",
+        "provenanceId": "clock",
+        "sequence": 1,
+        "timeMs": 145908,
+        "type": "lap-end"
+      },
+      {
+        "id": "classification-145908",
+        "provenanceId": "clock",
+        "sequence": 2,
+        "standings": [
+          {
+            "participantId": "ivo",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 1
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "finished"
+            }
+          },
+          {
+            "participantId": "arden",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 2
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "finished"
+            }
+          },
+          {
+            "participantId": "mira",
+            "rank": {
+              "provenanceId": "clock",
+              "value": 3
+            },
+            "status": {
+              "provenanceId": "clock",
+              "value": "finished"
+            }
+          }
+        ],
+        "timeMs": 145908,
+        "type": "classification"
+      }
+    ]
+  },
+  "id": "breakwater-f38dba3b80970451",
+  "metadata": {
+    "name": "Breakwater Club Race (Synthetic)",
+    "origin": "synthetic",
+    "sourceId": "breakwater-generator"
+  },
+  "participants": [
+    {
+      "displayNumber": "18",
+      "id": "arden",
+      "name": "Arden Vale",
+      "startingTyre": {
+        "provenanceId": "clock",
+        "value": "medium"
+      }
+    },
+    {
+      "displayNumber": "27",
+      "id": "mira",
+      "name": "Mira Flint",
+      "startingTyre": {
+        "provenanceId": "clock",
+        "value": "hard"
+      }
+    },
+    {
+      "displayNumber": "42",
+      "id": "ivo",
+      "name": "Ivo Morrow",
+      "startingTyre": {
+        "provenanceId": "clock",
+        "value": "medium"
+      }
+    }
+  ],
+  "positions": [
+    {
+      "coverage": {
+        "gaps": [
+          {
+            "endMs": 49429,
+            "provenanceId": "pit-centerline",
+            "startMs": 37431
+          },
+          {
+            "endMs": 145908,
+            "provenanceId": "after-finish",
+            "startMs": 143129
+          }
+        ],
+        "observed": [
+          {
+            "endMs": 37430,
+            "startMs": 0
+          },
+          {
+            "endMs": 143128,
+            "startMs": 49430
+          }
+        ]
+      },
+      "participantId": "arden",
+      "samples": [
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 0
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 154.582
+          },
+          "timeMs": 4000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 309.164
+          },
+          "timeMs": 8000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 10868
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 465.156
+          },
+          "timeMs": 12000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 624.718
+          },
+          "timeMs": 16000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 784.28
+          },
+          "timeMs": 20000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 23653
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 943.466
+          },
+          "timeMs": 24000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1098.693
+          },
+          "timeMs": 28000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1253.921
+          },
+          "timeMs": 32000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 32672
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 125.901
+          },
+          "timeMs": 36000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 180.0
+          },
+          "timeMs": 37430
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 260.0
+          },
+          "timeMs": 49430
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 357.233
+          },
+          "timeMs": 52000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 53659
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 511.403
+          },
+          "timeMs": 56000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 667.581
+          },
+          "timeMs": 60000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 823.759
+          },
+          "timeMs": 64000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 66721
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 978.652
+          },
+          "timeMs": 68000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1130.809
+          },
+          "timeMs": 72000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 75922
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 3.0
+          },
+          "timeMs": 76000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 156.889
+          },
+          "timeMs": 80000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 310.777
+          },
+          "timeMs": 84000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 86839
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 464.233
+          },
+          "timeMs": 88000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 616.631
+          },
+          "timeMs": 92000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 769.029
+          },
+          "timeMs": 96000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 921.427
+          },
+          "timeMs": 100000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 100225
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1072.039
+          },
+          "timeMs": 104000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1222.544
+          },
+          "timeMs": 108000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 109527
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 94.355
+          },
+          "timeMs": 112000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 246.971
+          },
+          "timeMs": 116000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 399.587
+          },
+          "timeMs": 120000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 120535
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 556.249
+          },
+          "timeMs": 124000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 713.535
+          },
+          "timeMs": 128000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 870.821
+          },
+          "timeMs": 132000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 133505
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1020.746
+          },
+          "timeMs": 136000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1166.23
+          },
+          "timeMs": 140000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1280.0
+          },
+          "timeMs": 143128
+        }
+      ]
+    },
+    {
+      "coverage": {
+        "gaps": [
+          {
+            "endMs": 84250,
+            "provenanceId": "pit-centerline",
+            "startMs": 73752
+          }
+        ],
+        "observed": [
+          {
+            "endMs": 73751,
+            "startMs": 0
+          },
+          {
+            "endMs": 145908,
+            "startMs": 84251
+          }
+        ]
+      },
+      "participantId": "mira",
+      "samples": [
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 0
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 146.481
+          },
+          "timeMs": 4000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 292.963
+          },
+          "timeMs": 8000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 11469
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 440.277
+          },
+          "timeMs": 12000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 593.029
+          },
+          "timeMs": 16000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 745.781
+          },
+          "timeMs": 20000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 898.533
+          },
+          "timeMs": 24000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 24824
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1047.368
+          },
+          "timeMs": 28000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1195.188
+          },
+          "timeMs": 32000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 34295
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 61.357
+          },
+          "timeMs": 36000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 205.303
+          },
+          "timeMs": 40000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 349.25
+          },
+          "timeMs": 44000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 45966
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 495.928
+          },
+          "timeMs": 48000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 645.248
+          },
+          "timeMs": 52000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 794.567
+          },
+          "timeMs": 56000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 59628
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 944.123
+          },
+          "timeMs": 60000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1095.983
+          },
+          "timeMs": 64000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1247.843
+          },
+          "timeMs": 68000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 68847
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 115.73
+          },
+          "timeMs": 72000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 180.0
+          },
+          "timeMs": 73751
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 260.0
+          },
+          "timeMs": 84251
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 397.609
+          },
+          "timeMs": 88000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 88610
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 549.758
+          },
+          "timeMs": 92000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 702.865
+          },
+          "timeMs": 96000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 855.972
+          },
+          "timeMs": 100000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 101934
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1007.844
+          },
+          "timeMs": 104000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1158.56
+          },
+          "timeMs": 108000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 111223
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 28.072
+          },
+          "timeMs": 112000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 172.588
+          },
+          "timeMs": 116000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 317.104
+          },
+          "timeMs": 120000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 122848
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 464.075
+          },
+          "timeMs": 124000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 617.113
+          },
+          "timeMs": 128000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 770.151
+          },
+          "timeMs": 132000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 923.189
+          },
+          "timeMs": 136000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 136178
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1067.482
+          },
+          "timeMs": 140000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1211.366
+          },
+          "timeMs": 144000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1280.0
+          },
+          "timeMs": 145908
+        }
+      ]
+    },
+    {
+      "coverage": {
+        "gaps": [
+          {
+            "endMs": 145908,
+            "provenanceId": "after-finish",
+            "startMs": 138772
+          }
+        ],
+        "observed": [
+          {
+            "endMs": 138771,
+            "startMs": 0
+          }
+        ]
+      },
+      "participantId": "ivo",
+      "samples": [
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 0
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 145.19
+          },
+          "timeMs": 4000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 290.381
+          },
+          "timeMs": 8000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 11571
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 436.02
+          },
+          "timeMs": 12000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 585.394
+          },
+          "timeMs": 16000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 734.768
+          },
+          "timeMs": 20000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 884.142
+          },
+          "timeMs": 24000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 25228
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1033.72
+          },
+          "timeMs": 28000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1183.388
+          },
+          "timeMs": 32000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 34582
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 50.381
+          },
+          "timeMs": 36000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 192.501
+          },
+          "timeMs": 40000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 334.621
+          },
+          "timeMs": 44000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 46403
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 480.028
+          },
+          "timeMs": 48000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 630.382
+          },
+          "timeMs": 52000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 780.736
+          },
+          "timeMs": 56000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 59971
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 931.091
+          },
+          "timeMs": 60000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1081.612
+          },
+          "timeMs": 64000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1232.134
+          },
+          "timeMs": 68000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 69272
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 98.661
+          },
+          "timeMs": 72000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 243.327
+          },
+          "timeMs": 76000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 387.992
+          },
+          "timeMs": 80000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 80885
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 535.63
+          },
+          "timeMs": 84000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 684.113
+          },
+          "timeMs": 88000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 832.595
+          },
+          "timeMs": 92000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 94624
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 979.233
+          },
+          "timeMs": 96000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1122.353
+          },
+          "timeMs": 100000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1265.473
+          },
+          "timeMs": 104000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 0.0
+          },
+          "timeMs": 104406
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 133.665
+          },
+          "timeMs": 108000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 282.429
+          },
+          "timeMs": 112000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 420.0
+          },
+          "timeMs": 115699
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 431.192
+          },
+          "timeMs": 116000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 579.923
+          },
+          "timeMs": 120000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 728.654
+          },
+          "timeMs": 124000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 877.386
+          },
+          "timeMs": 128000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 930.0
+          },
+          "timeMs": 129415
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1026.702
+          },
+          "timeMs": 132000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1176.339
+          },
+          "timeMs": 136000
+        },
+        {
+          "distanceM": {
+            "provenanceId": "positions",
+            "value": 1280.0
+          },
+          "timeMs": 138771
+        }
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "classification": "modeled",
+      "coverage": [],
+      "id": "geometry",
+      "limitations": [
+        "Planar centerline without elevation or pit-lane geometry."
+      ],
+      "method": "Original piecewise-linear fictional circuit.",
+      "sourceId": "breakwater-generator"
+    },
+    {
+      "classification": "recorded",
+      "coverage": [
+        {
+          "endMs": 145908,
+          "startMs": 0
+        }
+      ],
+      "id": "clock",
+      "limitations": [
+        "Events and classification belong to the fictional timing feed."
+      ],
+      "sourceId": "breakwater-generator"
+    },
+    {
+      "classification": "reconstructed",
+      "coverage": [
+        {
+          "endMs": 145908,
+          "startMs": 0
+        }
+      ],
+      "id": "elapsed",
+      "limitations": [
+        "Computed only from known clock endpoints."
+      ],
+      "method": "Subtract the preceding timing endpoint on the session clock.",
+      "sourceId": "breakwater-generator"
+    },
+    {
+      "classification": "recorded",
+      "coverage": [
+        {
+          "endMs": 145908,
+          "startMs": 0
+        }
+      ],
+      "id": "positions",
+      "limitations": [
+        "Samples of the fictional centerline trajectory."
+      ],
+      "sourceId": "breakwater-generator"
+    },
+    {
+      "classification": "recorded",
+      "coverage": [
+        {
+          "endMs": 145908,
+          "startMs": 0
+        }
+      ],
+      "id": "speed",
+      "limitations": [
+        "Speed observations sampled from the fictional trajectory clock."
+      ],
+      "sourceId": "breakwater-generator"
+    },
+    {
+      "classification": "modeled",
+      "coverage": [
+        {
+          "endMs": 145908,
+          "startMs": 0
+        }
+      ],
+      "id": "controls",
+      "limitations": [
+        "Illustrative signals with no vehicle dynamics or validation."
+      ],
+      "method": "Map segment speed and upcoming speed changes to illustrative gear and pedal signals.",
+      "sourceId": "breakwater-generator"
+    },
+    {
+      "classification": "unavailable",
+      "coverage": [
+        {
+          "endMs": 12000,
+          "startMs": 8000
+        }
+      ],
+      "id": "dropout",
+      "limitations": [
+        "Scripted throttle recorder outage."
+      ],
+      "reason": "missing",
+      "sourceId": "breakwater-generator"
+    },
+    {
+      "classification": "unavailable",
+      "coverage": [
+        {
+          "endMs": 4000,
+          "startMs": 4000
+        }
+      ],
+      "id": "invalid-brake",
+      "limitations": [
+        "Scripted invalid brake observation."
+      ],
+      "reason": "invalid",
+      "sourceId": "breakwater-generator"
+    },
+    {
+      "classification": "unavailable",
+      "coverage": [
+        {
+          "endMs": 49429,
+          "startMs": 37431
+        },
+        {
+          "endMs": 84250,
+          "startMs": 73752
+        }
+      ],
+      "id": "pit-centerline",
+      "limitations": [
+        "Pit-lane coordinates are outside centerline coverage."
+      ],
+      "reason": "outside-coverage",
+      "sourceId": "breakwater-generator"
+    },
+    {
+      "classification": "unavailable",
+      "coverage": [
+        {
+          "endMs": 145908,
+          "startMs": 138772
+        }
+      ],
+      "id": "after-finish",
+      "limitations": [
+        "Sampling ends at each participant's finishing timestamp."
+      ],
+      "reason": "outside-coverage",
+      "sourceId": "breakwater-generator"
+    }
+  ],
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "date": "2026-12-03",
+      "generator": {
+        "seed": 20261203,
+        "version": "1.0.0"
+      },
+      "id": "breakwater-generator",
+      "license": "CC0-1.0",
+      "name": "RaceOps Breakwater generator",
+      "reference": "breakwater-f38dba3b80970451",
+      "type": "synthetic"
+    }
+  ],
+  "telemetry": {
+    "channels": [
+      {
+        "id": "speed",
+        "unit": "m/s"
+      },
+      {
+        "id": "throttle",
+        "unit": "ratio"
+      },
+      {
+        "id": "brake",
+        "unit": "ratio"
+      },
+      {
+        "id": "gear",
+        "unit": "ordinal"
+      }
+    ],
+    "series": [
+      {
+        "channel": "speed",
+        "coverage": {
+          "gaps": [
+            {
+              "endMs": 145908,
+              "provenanceId": "after-finish",
+              "startMs": 143129
+            }
+          ],
+          "observed": [
+            {
+              "endMs": 143128,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "arden",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.645
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.645
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.645
+            }
+          },
+          {
+            "timeMs": 10868,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.89
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.89
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.89
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.89
+            }
+          },
+          {
+            "timeMs": 23653,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.806
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.806
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.806
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.806
+            }
+          },
+          {
+            "timeMs": 32672,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.831
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.831
+            }
+          },
+          {
+            "timeMs": 37430,
+            "value": {
+              "provenanceId": "speed",
+              "value": 14.285
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 14.285
+            }
+          },
+          {
+            "timeMs": 40230,
+            "value": {
+              "provenanceId": "speed",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 46630,
+            "value": {
+              "provenanceId": "speed",
+              "value": 14.285
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 14.285
+            }
+          },
+          {
+            "timeMs": 49430,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.834
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.834
+            }
+          },
+          {
+            "timeMs": 53659,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.044
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.044
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.044
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.044
+            }
+          },
+          {
+            "timeMs": 66721,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.039
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.039
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.039
+            }
+          },
+          {
+            "timeMs": 75922,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.472
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.472
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.472
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.472
+            }
+          },
+          {
+            "timeMs": 86839,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.099
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.099
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.099
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.099
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.099
+            }
+          },
+          {
+            "timeMs": 100225,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.626
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.626
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.626
+            }
+          },
+          {
+            "timeMs": 109527,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.154
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.154
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.154
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.154
+            }
+          },
+          {
+            "timeMs": 120535,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.321
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.321
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.321
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 39.321
+            }
+          },
+          {
+            "timeMs": 133505,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.371
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.371
+            }
+          },
+          {
+            "timeMs": 140000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.371
+            }
+          },
+          {
+            "timeMs": 143128,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.371
+            }
+          }
+        ]
+      },
+      {
+        "channel": "throttle",
+        "coverage": {
+          "gaps": [
+            {
+              "endMs": 12000,
+              "provenanceId": "dropout",
+              "startMs": 8000
+            },
+            {
+              "endMs": 145908,
+              "provenanceId": "after-finish",
+              "startMs": 143129
+            }
+          ],
+          "observed": [
+            {
+              "endMs": 7999,
+              "startMs": 0
+            },
+            {
+              "endMs": 143128,
+              "startMs": 12001
+            }
+          ]
+        },
+        "participantId": "arden",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.745
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.745
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.764
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.764
+            }
+          },
+          {
+            "timeMs": 23653,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.747
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.747
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.747
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.747
+            }
+          },
+          {
+            "timeMs": 32672,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.733
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 37430,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.376
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 40230,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 46630,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.376
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.376
+            }
+          },
+          {
+            "timeMs": 49430,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.733
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.733
+            }
+          },
+          {
+            "timeMs": 53659,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.751
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.751
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.751
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.751
+            }
+          },
+          {
+            "timeMs": 66721,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.736
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.736
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.736
+            }
+          },
+          {
+            "timeMs": 75922,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.742
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.742
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.742
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.742
+            }
+          },
+          {
+            "timeMs": 86839,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.737
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.737
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.737
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.737
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 100225,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 109527,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.738
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.738
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.738
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.738
+            }
+          },
+          {
+            "timeMs": 120535,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.755
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.755
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.755
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.755
+            }
+          },
+          {
+            "timeMs": 133505,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.711
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.711
+            }
+          },
+          {
+            "timeMs": 140000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.711
+            }
+          },
+          {
+            "timeMs": 143128,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.711
+            }
+          }
+        ]
+      },
+      {
+        "channel": "brake",
+        "coverage": {
+          "gaps": [
+            {
+              "endMs": 145908,
+              "provenanceId": "after-finish",
+              "startMs": 143129
+            }
+          ],
+          "observed": [
+            {
+              "endMs": 143128,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "arden",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 10868,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 23653,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 32672,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.672
+            }
+          },
+          {
+            "timeMs": 37430,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.408
+            }
+          },
+          {
+            "timeMs": 40230,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 46630,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 49430,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 53659,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 66721,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 75922,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 86839,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.013
+            }
+          },
+          {
+            "timeMs": 100225,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 109527,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 120535,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 133505,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 140000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 143128,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "channel": "gear",
+        "coverage": {
+          "gaps": [
+            {
+              "endMs": 145908,
+              "provenanceId": "after-finish",
+              "startMs": 143129
+            }
+          ],
+          "observed": [
+            {
+              "endMs": 143128,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "arden",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 10868,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 23653,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 32672,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 37430,
+            "value": {
+              "provenanceId": "controls",
+              "value": 2
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 2
+            }
+          },
+          {
+            "timeMs": 40230,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0
+            }
+          },
+          {
+            "timeMs": 46630,
+            "value": {
+              "provenanceId": "controls",
+              "value": 2
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 2
+            }
+          },
+          {
+            "timeMs": 49430,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 53659,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 66721,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 75922,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 86839,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 100225,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 109527,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 120535,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 6
+            }
+          },
+          {
+            "timeMs": 133505,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 140000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 143128,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          }
+        ]
+      },
+      {
+        "channel": "speed",
+        "coverage": {
+          "gaps": [],
+          "observed": [
+            {
+              "endMs": 145908,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "mira",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.62
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.62
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.62
+            }
+          },
+          {
+            "timeMs": 11469,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.187
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.187
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.187
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.187
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.187
+            }
+          },
+          {
+            "timeMs": 24824,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.954
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.954
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.954
+            }
+          },
+          {
+            "timeMs": 34295,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.986
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.986
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.986
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.986
+            }
+          },
+          {
+            "timeMs": 45966,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.329
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.329
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.329
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.329
+            }
+          },
+          {
+            "timeMs": 59628,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.965
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.965
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.965
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.965
+            }
+          },
+          {
+            "timeMs": 68847,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.704
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.704
+            }
+          },
+          {
+            "timeMs": 73751,
+            "value": {
+              "provenanceId": "speed",
+              "value": 14.285
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 14.285
+            }
+          },
+          {
+            "timeMs": 76551,
+            "value": {
+              "provenanceId": "speed",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 81451,
+            "value": {
+              "provenanceId": "speed",
+              "value": 14.285
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 14.285
+            }
+          },
+          {
+            "timeMs": 84251,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.705
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.705
+            }
+          },
+          {
+            "timeMs": 88610,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.276
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.276
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.276
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.276
+            }
+          },
+          {
+            "timeMs": 101934,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.678
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.678
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.678
+            }
+          },
+          {
+            "timeMs": 111223,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.129
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.129
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.129
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.129
+            }
+          },
+          {
+            "timeMs": 122848,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.259
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.259
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.259
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.259
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 38.259
+            }
+          },
+          {
+            "timeMs": 136178,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.971
+            }
+          },
+          {
+            "timeMs": 140000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.971
+            }
+          },
+          {
+            "timeMs": 144000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.971
+            }
+          },
+          {
+            "timeMs": 145908,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.971
+            }
+          }
+        ]
+      },
+      {
+        "channel": "throttle",
+        "coverage": {
+          "gaps": [],
+          "observed": [
+            {
+              "endMs": 145908,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "mira",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.714
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.714
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.714
+            }
+          },
+          {
+            "timeMs": 11469,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.738
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.738
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.738
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.738
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 24824,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.719
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.719
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.719
+            }
+          },
+          {
+            "timeMs": 34295,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.705
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.705
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.705
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.705
+            }
+          },
+          {
+            "timeMs": 45966,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.725
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.725
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.725
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.725
+            }
+          },
+          {
+            "timeMs": 59628,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.735
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.735
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.735
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.735
+            }
+          },
+          {
+            "timeMs": 68847,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.716
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.716
+            }
+          },
+          {
+            "timeMs": 73751,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.376
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 76551,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 81451,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.376
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.376
+            }
+          },
+          {
+            "timeMs": 84251,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.716
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.716
+            }
+          },
+          {
+            "timeMs": 88610,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.739
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.739
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.739
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.739
+            }
+          },
+          {
+            "timeMs": 101934,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 111223,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.707
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.707
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.707
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.707
+            }
+          },
+          {
+            "timeMs": 122848,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.739
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.739
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.739
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.739
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 136178,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.705
+            }
+          },
+          {
+            "timeMs": 140000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.705
+            }
+          },
+          {
+            "timeMs": 144000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.705
+            }
+          },
+          {
+            "timeMs": 145908,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.705
+            }
+          }
+        ]
+      },
+      {
+        "channel": "brake",
+        "coverage": {
+          "gaps": [],
+          "observed": [
+            {
+              "endMs": 145908,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "mira",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "invalid-brake",
+              "value": null
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 11469,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.035
+            }
+          },
+          {
+            "timeMs": 24824,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 34295,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 45966,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 59628,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 68847,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 73751,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.408
+            }
+          },
+          {
+            "timeMs": 76551,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 81451,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 84251,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 88610,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 101934,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 111223,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 122848,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.065
+            }
+          },
+          {
+            "timeMs": 136178,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 140000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 144000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 145908,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "channel": "gear",
+        "coverage": {
+          "gaps": [],
+          "observed": [
+            {
+              "endMs": 145908,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "mira",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 11469,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 24824,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 34295,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 45966,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 59628,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 68847,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 73751,
+            "value": {
+              "provenanceId": "controls",
+              "value": 2
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 2
+            }
+          },
+          {
+            "timeMs": 76551,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0
+            }
+          },
+          {
+            "timeMs": 81451,
+            "value": {
+              "provenanceId": "controls",
+              "value": 2
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 2
+            }
+          },
+          {
+            "timeMs": 84251,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 88610,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 101934,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 111223,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 122848,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 136178,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 140000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 144000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 145908,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          }
+        ]
+      },
+      {
+        "channel": "speed",
+        "coverage": {
+          "gaps": [
+            {
+              "endMs": 145908,
+              "provenanceId": "after-finish",
+              "startMs": 138772
+            }
+          ],
+          "observed": [
+            {
+              "endMs": 138771,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "ivo",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.297
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.297
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.297
+            }
+          },
+          {
+            "timeMs": 11571,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.343
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.343
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.343
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.343
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.343
+            }
+          },
+          {
+            "timeMs": 25228,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.417
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.417
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.417
+            }
+          },
+          {
+            "timeMs": 34582,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.529
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.529
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.529
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.529
+            }
+          },
+          {
+            "timeMs": 46403,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.588
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.588
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.588
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.588
+            }
+          },
+          {
+            "timeMs": 59971,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.63
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.63
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.63
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.63
+            }
+          },
+          {
+            "timeMs": 69272,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.166
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.166
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.166
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 36.166
+            }
+          },
+          {
+            "timeMs": 80885,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.12
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.12
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.12
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.12
+            }
+          },
+          {
+            "timeMs": 94624,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.78
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.78
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.78
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 35.78
+            }
+          },
+          {
+            "timeMs": 104406,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.191
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.191
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.191
+            }
+          },
+          {
+            "timeMs": 115699,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.182
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.182
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.182
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.182
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.182
+            }
+          },
+          {
+            "timeMs": 129415,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.409
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.409
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.409
+            }
+          },
+          {
+            "timeMs": 138771,
+            "value": {
+              "provenanceId": "speed",
+              "value": 37.409
+            }
+          }
+        ]
+      },
+      {
+        "channel": "throttle",
+        "coverage": {
+          "gaps": [
+            {
+              "endMs": 145908,
+              "provenanceId": "after-finish",
+              "startMs": 138772
+            }
+          ],
+          "observed": [
+            {
+              "endMs": 138771,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "ivo",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.709
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.709
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.709
+            }
+          },
+          {
+            "timeMs": 11571,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.725
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.725
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.725
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.725
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.725
+            }
+          },
+          {
+            "timeMs": 25228,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.726
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.726
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.726
+            }
+          },
+          {
+            "timeMs": 34582,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.698
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.698
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.698
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.698
+            }
+          },
+          {
+            "timeMs": 46403,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.729
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.729
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.729
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.729
+            }
+          },
+          {
+            "timeMs": 59971,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.73
+            }
+          },
+          {
+            "timeMs": 69272,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.707
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.707
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.707
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.707
+            }
+          },
+          {
+            "timeMs": 80885,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.722
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.722
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.722
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.722
+            }
+          },
+          {
+            "timeMs": 94624,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.702
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.702
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.702
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.702
+            }
+          },
+          {
+            "timeMs": 104406,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.723
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.723
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.723
+            }
+          },
+          {
+            "timeMs": 115699,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.723
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.723
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.723
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.723
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.723
+            }
+          },
+          {
+            "timeMs": 129415,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.726
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.726
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.726
+            }
+          },
+          {
+            "timeMs": 138771,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.726
+            }
+          }
+        ]
+      },
+      {
+        "channel": "brake",
+        "coverage": {
+          "gaps": [
+            {
+              "endMs": 145908,
+              "provenanceId": "after-finish",
+              "startMs": 138772
+            }
+          ],
+          "observed": [
+            {
+              "endMs": 138771,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "ivo",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 11571,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 25228,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 34582,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 46403,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 59971,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 69272,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 80885,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 94624,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 104406,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 115699,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 129415,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          },
+          {
+            "timeMs": 138771,
+            "value": {
+              "provenanceId": "controls",
+              "value": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "channel": "gear",
+        "coverage": {
+          "gaps": [
+            {
+              "endMs": 145908,
+              "provenanceId": "after-finish",
+              "startMs": 138772
+            }
+          ],
+          "observed": [
+            {
+              "endMs": 138771,
+              "startMs": 0
+            }
+          ]
+        },
+        "participantId": "ivo",
+        "samples": [
+          {
+            "timeMs": 0,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 4000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 8000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 11571,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 12000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 16000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 20000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 24000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 25228,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 28000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 32000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 34582,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 36000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 40000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 44000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 46403,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 48000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 52000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 56000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 59971,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 60000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 64000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 68000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 69272,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 72000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 76000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 80000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 80885,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 84000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 88000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 92000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 94624,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 96000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 100000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 104000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 104406,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 108000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 112000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 115699,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 116000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 120000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 124000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 128000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 129415,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 132000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 136000,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          },
+          {
+            "timeMs": 138771,
+            "value": {
+              "provenanceId": "controls",
+              "value": 5
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

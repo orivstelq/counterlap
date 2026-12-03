@@ -34,6 +34,7 @@ millisecond time base. Document units, event ordering and schema compatibility. 
 format must represent timing and classification events, lap and pit events, positions,
 telemetry, provenance and known coverage or gaps. Validate bundles at their import
 boundary. Provider mappings belong in offline adapters.
+See the [canonical session format](docs/canonical-session.md) for schema and generator details.
 
 Each field or segment with a distinct basis must identify its provenance and one of
 these data classifications:
