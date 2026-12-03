@@ -66,6 +66,7 @@ pit loss, stint pace and tyre degradation assumptions. Show input units, coverag
 assumed conditions with each result. Treat traffic, weather, reliability and safety
 car effects as limitations unless a later in-scope model documents and validates them.
 Model outputs are scenario estimates. The model makes no predictive accuracy claims.
+See the [strategy methodology](docs/strategy-methodology.md) for equations, assumptions and pit-window search.
 
 ## Interface and release
 
