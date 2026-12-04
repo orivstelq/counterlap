@@ -54,7 +54,7 @@ export function createInspection(session: ValidatedSession) {
     const historical = session.schemaVersion === 2;
     function value(id: string, participantId: string | null, stream: string,
       field: string, timeMs: number | null, observation: Observation<number | string>): EvidenceRow {
-      return { id, participantId, stream, field, timeMs, ...observation };
+      return { id: stream + ':' + id, participantId, stream, field, timeMs, ...observation };
     }
     yield value('geometry', null, 'session', 'Metric centreline', null, historical
       ? { value: null, provenanceId: session.circuit.unavailableProvenanceId }
@@ -66,7 +66,7 @@ export function createInspection(session: ValidatedSession) {
       const id = event.id;
       const participantId = 'participantId' in event ? event.participantId : null;
       const sourceTimeUtc = eventTimes.get(id + ':' + (participantId ?? ''));
-      yield { id, participantId, stream: 'events', field: event.type, timeMs: event.timeMs,
+      yield { id: 'events:' + id, participantId, stream: 'events', field: event.type, timeMs: event.timeMs,
         value: 'lap' in event ? 'Lap ' + event.lap : event.type, provenanceId: event.provenanceId,
         ...(sourceTimeUtc ? { sourceTimeUtc } : {}) };
       if (event.type === 'classification') {
@@ -84,16 +84,16 @@ export function createInspection(session: ValidatedSession) {
       }
     }
     for (const series of session.positions) {
-      for (const sample of series.samples) yield value('pos:' + series.participantId + ':' + sample.timeMs,
+      for (const sample of series.samples) yield value(series.participantId + ':' + sample.timeMs,
         series.participantId, 'positions', 'Centreline distance (m)', sample.timeMs, sample.distanceM);
     }
     for (const series of session.telemetry.series) {
-      for (const sample of series.samples) yield value(series.channel + ':' + series.participantId + ':' + sample.timeMs,
+      for (const sample of series.samples) yield value(series.participantId + ':' + sample.timeMs,
         series.participantId, series.channel, series.channel + ' (' + CHANNEL_UNITS[series.channel] + ')', sample.timeMs, sample.value);
     }
     if (historical) {
       for (const report of session.history.reports) yield {
-        id: report.id, participantId: report.participantId, stream: 'reports', field: report.kind,
+        id: 'reports:' + report.id, participantId: report.participantId, stream: 'reports', field: report.kind,
         value: 'Source report', timeMs: null, provenanceId: report.provenanceId, details: report.details,
         ...(report.sourceTimeUtc ? { sourceTimeUtc: report.sourceTimeUtc } : {}),
       };

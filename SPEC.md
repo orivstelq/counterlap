@@ -14,7 +14,7 @@ sessions may be imported locally through OpenF1 using the offline workflow.
 The runtime is a static React and strict TypeScript application built with Vite and
 npm. It uses CSS variables and CSS Modules. Keep replay, classification, telemetry
 and strategy calculations pure and independent of React, rendering and providers.
-Python 3 handles future offline synthetic generation and historical normalization.
+Python 3 handles offline synthetic generation and historical normalization.
 The browser reads canonical session bundles, with workers introduced when justified.
 
 V1 excludes live feeds, AI features, machine-learning models, Monte Carlo simulation,

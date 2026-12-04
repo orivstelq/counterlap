@@ -8,6 +8,7 @@ import { Inspector } from './inspector/Inspector.tsx';
 import type { EvidenceFocus } from './inspector/Inspector.tsx';
 import { permitsLocalImport } from './inspector/localSession.ts';
 import type { ReplaySession } from './replay/session.ts';
+import brand from './brand.json';
 import styles from './App.module.css';
 
 export function App() {
@@ -21,7 +22,8 @@ export function App() {
   const [focus, setFocus] = useState<EvidenceFocus>();
   const [selection, setSelection] = useState<{ local: ReplaySession | null; revision: number }>({ local: null, revision: 0 });
   const active = selection.local ?? (loaded?.ok ? loaded : null);
-  const allowImport = typeof location !== 'undefined' && permitsLocalImport(import.meta.env.MODE, location.hostname);
+  const allowImport = import.meta.env.MODE === 'local-import'
+    && typeof location !== 'undefined' && permitsLocalImport(import.meta.env.MODE, location.hostname);
 
   function openInspector(evidence?: EvidenceFocus) {
     setFocus(evidence);
@@ -48,7 +50,7 @@ export function App() {
     <div className={styles.shell} data-appearance={appearance}>
       <header className={styles.toolbar}>
         <div className={styles.identity}>
-          <span className={styles.productName}>RaceOps</span>
+          <span className={styles.productName}>{brand.name}</span>
           <nav className={styles.navigation} aria-label="Analysis workspaces">
             <button type="button" aria-current={workspace === 'replay' ? 'page' : undefined}
               onClick={() => setWorkspace('replay')}>Replay</button>

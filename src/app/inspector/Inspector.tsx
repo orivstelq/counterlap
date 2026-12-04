@@ -55,7 +55,7 @@ export function Inspector({ replay, allowImport, imported, onImport, onReturn, f
       <div><h1>Provenance & quality</h1><p>Sources, observations and coverage for the active session</p></div>
       {replay && <span className={styles.origin}>{replay.session.metadata.origin === 'synthetic' ? 'Original synthetic session' : 'Local historical session'}</span>}
     </header>
-    {allowImport && <section className={styles.panel + ' ' + styles.imports} aria-label="Local session import">
+    {import.meta.env.MODE === 'local-import' && allowImport && <section className={styles.panel + ' ' + styles.imports} aria-label="Local session import">
       <label>Local canonical JSON
         <input type="file" accept=".json,application/json" disabled={reading} onChange={(event) => void selectFile(event)}
           aria-describedby="import-explanation" />

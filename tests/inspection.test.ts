@@ -95,6 +95,16 @@ describe('canonical historical bundles', () => {
 });
 
 describe('inspection calculations', () => {
+  it('distinguishes evidence rows whose canonical identifiers are unique only within their entity kind', () => {
+    const input = JSON.parse(breakwater);
+    input.events.entries[0].id = 'geometry';
+    const result = validateSession(input);
+    if (!result.ok) throw new Error(result.issue.message);
+    const matches = createInspection(result.session).page({ query: 'geometry' }, 0).rows;
+    expect(matches.map(({ id }) => id)).toContain('session:geometry');
+    expect(matches.map(({ id }) => id)).toContain('events:geometry');
+    expect(new Set(matches.map(({ id }) => id)).size).toBe(matches.length);
+  });
   it('counts shared evidence by observations, retains zero and resolves its source', () => {
     const session = historical();
     const data = createInspection(session);

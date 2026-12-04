@@ -1,0 +1,6 @@
+{
+  "name": "RaceOps",
+  "description": "An independent motorsport analysis workstation for deterministic replay, telemetry, strategy and provenance.",
+  "icon": "workstation.svg",
+  "approvedForPublication": false
+}
