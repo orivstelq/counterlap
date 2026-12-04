@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0 — proposed, unpublished
+## v0.1.0 — unpublished
+
+- Adopted Counterlap as the product identity after development under the RaceOps codename.
 
 - Deterministic canonical replay with timing-based classification and a
   synthetic circuit visualization.

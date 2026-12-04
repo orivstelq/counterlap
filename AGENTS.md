@@ -1,4 +1,4 @@
-# RaceOps contributor instructions
+# Counterlap contributor instructions
 
 ## Source of truth
 

@@ -22,6 +22,7 @@ class EntryPage(HTMLParser):
         super().__init__()
         self.mode = None
         self.policy = None
+        self.metadata = {}
         self.references = set()
         self.in_title = False
         self.title = ""
@@ -31,6 +32,9 @@ class EntryPage(HTMLParser):
         if tag == "title":
             self.in_title = True
         if tag == "meta":
+            key = fields.get("name") or fields.get("property")
+            if key:
+                self.metadata[key] = fields.get("content")
             if fields.get("name") == "workstation-build":
                 self.mode = fields.get("content")
             if fields.get("http-equiv") == "Content-Security-Policy":
@@ -72,6 +76,14 @@ def audit(directory, brand):
     page.feed(files["index.html"].read_text(encoding="utf8"))
     if page.mode != "production" or page.title != brand["name"] or "connect-src 'self'" not in (page.policy or ""):
         raise ReleaseError("Expected the default public entry point with its restricted network policy.")
+    expected_brand = {
+        "application-name": brand["name"],
+        "description": brand["description"],
+        "og:title": brand["name"],
+        "og:description": brand["tagline"] + " " + brand["description"],
+    }
+    if any(page.metadata.get(key) != content for key, content in expected_brand.items()):
+        raise ReleaseError("Entry-page branding differs from the product configuration.")
     if page.references != {brand["icon"], "LICENSE.txt", script, style}:
         raise ReleaseError("Unexpected or missing HTML asset references.")
     data = files[dataset].read_bytes()

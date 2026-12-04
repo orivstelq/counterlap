@@ -1,4 +1,5 @@
 import { Activity, useEffect, useLayoutEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { parseAppearance, readAppearance, saveAppearance } from './appearance.ts';
 import { loadBreakwater } from './replay/breakwater.ts';
 import { Workspace } from './replay/Workspace.tsx';
@@ -10,6 +11,11 @@ import { permitsLocalImport } from './inspector/localSession.ts';
 import type { ReplaySession } from './replay/session.ts';
 import brand from './brand.json';
 import styles from './App.module.css';
+
+const wordmarkColors = {
+  '--wordmark-light': brand.palette.carbon,
+  '--wordmark-dark': brand.palette.chalk,
+} as CSSProperties;
 
 export function App() {
   const [appearance, setAppearance] = useState(readAppearance);
@@ -50,7 +56,10 @@ export function App() {
     <div className={styles.shell} data-appearance={appearance}>
       <header className={styles.toolbar}>
         <div className={styles.identity}>
-          <span className={styles.productName}>{brand.name}</span>
+          <span className={styles.productName} role="img" aria-label={brand.name} style={wordmarkColors}>
+            <img src={import.meta.env.BASE_URL + brand.icon} alt="" width="24" height="24" />
+            {brand.wordmark}
+          </span>
           <nav className={styles.navigation} aria-label="Analysis workspaces">
             <button type="button" aria-current={workspace === 'replay' ? 'page' : undefined}
               onClick={() => setWorkspace('replay')}>Replay</button>

@@ -1,11 +1,12 @@
-# RaceOps
+# Counterlap
 
-RaceOps is the internal codename for an independent motorsport analysis workstation.
-It replays a race deterministically and shows the evidence behind each analytical
-result. This project is independent and is unaffiliated with Formula 1, the FIA,
-any team, driver, or data provider.
+*Every lap has another side.*
 
-**Public demo** — pending publication approval and deployment verification.
+An independent motorsport analysis workstation. Counterlap replays a race
+deterministically and shows the evidence behind each analytical result. The project
+is unaffiliated with Formula 1, the FIA, any team, driver, or data provider.
+
+**v0.1.0 public demo** — pending publication approval and deployment verification.
 
 [![Breakwater replay with timing tower, circuit and synchronized playback](docs/assets/replay.jpg)](docs/assets/replay.jpg)
 
@@ -27,8 +28,8 @@ any team, driver, or data provider.
 
 </details>
 
-Open any screenshot for its full resolution. The screenshots use the original synthetic Breakwater session and show the internal
-codename. Public screenshots will be recaptured under the approved brand.
+Open any screenshot for its full resolution. All four show the original synthetic
+Breakwater session in the Counterlap production build.
 
 ## Quick start
 

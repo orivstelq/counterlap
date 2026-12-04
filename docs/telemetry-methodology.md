@@ -1,6 +1,6 @@
 # Distance-aligned telemetry
 
-Open **Telemetry** in RaceOps to compare two laps from the validated Breakwater
+Open **Telemetry** in Counterlap to compare two laps from the validated Breakwater
 session. A is the reference. Choose either driver's lap, including two laps
 from one driver, or swap the comparison. The original synthetic session is
 the only bundled dataset.

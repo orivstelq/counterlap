@@ -34,9 +34,13 @@ Only the appearance key persisted in local storage. Neither an import query
 parameter nor the loopback origin enabled imports in the default build.
 A failed Breakwater fixture response was followed by a successful Retry test.
 
-The four JPEGs in [docs/assets](assets/) were captured from the final production
-app with Breakwater. The README rendered all images with alt text and no overflow
-at 1440, 390 and 320 px in a local Markdown preview. Images link to full resolution.
+The four JPEGs in [docs/assets](assets/) were recaptured from the Counterlap
+production build with Breakwater. The README images have alt text and link to
+full resolution. Chrome and Playwright WebKit verified the 16 px favicon and
+the toolbar in Light and Dark at 1440, 390 and 320 px, including 200% text at
+320 px. The wordmark measured 18.12:1 in Light and 14.67:1 in Dark against the
+toolbar background. Neither engine reported console errors or horizontal
+overflow in those checks.
 
 ## Privacy and licensing
 
@@ -69,18 +73,18 @@ verified TLS. GitHub Pages settings, release tags and publication were left alon
 
 ## Artifact inventory
 
-Sizes below are bytes. Gzip is a local deterministic compression measurement,
-independent of hosting headers.
+Sizes are in bytes for the approved Counterlap build. Gzip is a local
+deterministic compression measurement independent of hosting headers.
 
 | Artifact | Raw | Gzip |
 | --- | ---: | ---: |
-| Entry HTML | 1,040 | 530 |
-| JavaScript | 352,127 | 105,714 |
-| CSS | 52,168 | 8,791 |
+| Entry HTML | 1,212 | 548 |
+| JavaScript | 352,403 | 105,863 |
+| CSS | 52,418 | 8,831 |
 | Breakwater JSON | 163,765 | 7,165 |
 | Apache license | 11,358 | 3,968 |
 | Third-party notices | 3,429 | 770 |
-| Original SVG mark | 362 | 253 |
+| Counterlap SVG mark | 509 | 295 |
 | robots.txt | 26 | 46 |
 
 Breakwater SHA-256 is
@@ -108,7 +112,8 @@ modules used by the production build, outside browser layout and network.
 
 ## Production loading, rendering and lifecycle
 
-Chrome 158 on the same machine, headless at 1440×900. A local HTTP server
+M7 baseline measurements used Chrome 158 on the same machine, headless at
+1440×900. A local HTTP server
 served the default entry under `/raceops/` with no WAN latency. Startup was
 measured from navigation until the Breakwater heading, Canvas and replay
 cursor were available in 12 fresh browser contexts. The test served raw

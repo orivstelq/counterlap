@@ -1,8 +1,8 @@
-# RaceOps specification
+# Counterlap specification
 
-RaceOps is the internal codename for an independent, open-source motorsport analysis
-workstation. Its purpose is to make race events repeatable, comparisons inspectable,
-and strategy assumptions visible. Choose public branding before release.
+Counterlap is an independent, open-source motorsport analysis workstation.
+Its purpose is to make race events repeatable, comparisons inspectable, and
+strategy assumptions visible. Public deployment requires separate approval.
 
 ## V1 scope and architecture
 

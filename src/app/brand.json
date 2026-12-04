@@ -1,6 +1,14 @@
 {
-  "name": "RaceOps",
-  "description": "An independent motorsport analysis workstation for deterministic replay, telemetry, strategy and provenance.",
-  "icon": "workstation.svg",
-  "approvedForPublication": false
+  "name": "Counterlap",
+  "wordmark": "counterlap",
+  "tagline": "Every lap has another side.",
+  "description": "An independent motorsport analysis workstation.",
+  "icon": "counterlap.svg",
+  "palette": {
+    "carbon": "#151617",
+    "chalk": "#EFEFEB",
+    "signalOrange": "#EC7343",
+    "steel": "#777D83"
+  },
+  "approvedForPublication": true
 }

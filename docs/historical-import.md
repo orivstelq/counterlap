@@ -6,7 +6,7 @@ OpenF1's official documentation and access page were checked on December 3, 2026
 The community tier permits unauthenticated historical access from 2023 onward for
 personal and educational use. The published limits are 3 requests per second and
 30 per minute. OpenF1 treats the period from 30 minutes before the session until
-30 minutes after it ends as live. RaceOps uses completed Grand Prix race sessions
+30 minutes after it ends as live. Counterlap uses completed Grand Prix race sessions
 only. Provider software and website licensing do not establish rights to redistribute
 underlying motorsport data. Keep the responses, canonical bundles, and any historical
 screenshots local. See [OpenF1 access](https://openf1.org/),
@@ -59,8 +59,8 @@ requires both the `local-import` Vite mode and a loopback hostname. To test a lo
 production build separately, use the following commands.
 
 ```sh
-npm run build -- --mode local-import --outDir data/local/raceops-site
-./node_modules/.bin/vite preview --host 127.0.0.1 --outDir data/local/raceops-site
+npm run build -- --mode local-import --outDir data/local/counterlap-site
+./node_modules/.bin/vite preview --host 127.0.0.1 --outDir data/local/counterlap-site
 ```
 
 The Vite development filesystem allowlist excludes local caches and bundles. Selecting

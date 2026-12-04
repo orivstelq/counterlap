@@ -166,7 +166,7 @@ class Client:
             connection.connect()
             socket = connection.sock
             phase = "HTTP headers"
-            connection.request("GET", path, headers={"Accept": "application/json", "User-Agent": "RaceOps historical adapter/1"})
+            connection.request("GET", path, headers={"Accept": "application/json", "User-Agent": "Counterlap historical adapter/1"})
             with connection.getresponse() as response:
                 status = response.status
                 if status != 200:

@@ -23,9 +23,20 @@
 }
 
 .productName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: light-dark(var(--wordmark-light), var(--wordmark-dark));
   font-size: var(--text-label);
   font-weight: var(--weight-semibold);
   letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.productName img {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
 }
 
 .navigation {

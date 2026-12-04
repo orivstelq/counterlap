@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an original RaceOps schema v1 fixture offline."""
+"""Generate Counterlap's original schema v1 fixture offline."""
 import argparse
 from bisect import bisect_right
 from dataclasses import dataclass

@@ -1,4 +1,4 @@
-# RaceOps data policy
+# Counterlap data policy
 
 The public application, demo, tests and distributed bundles use original synthetic
 motorsport data. Allow an exception only after explicitly establishing redistribution
