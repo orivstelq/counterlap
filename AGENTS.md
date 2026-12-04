@@ -34,4 +34,4 @@
 
 - Inspect status and the staged file list. Stage only intended changes and use
   descriptive commits. Preserve unrelated work and avoid destructive Git commands.
-- Verify remote ownership and private visibility before creating a remote or pushing.
+- Verify remote ownership and intended visibility before creating a remote or pushing.

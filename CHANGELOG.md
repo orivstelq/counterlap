@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 — unpublished
+## v0.1.0
 
 - Adopted Counterlap as the product identity after development under the RaceOps codename.
 

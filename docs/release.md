@@ -1,9 +1,9 @@
-# Initial release preparation
+# Release process
 
-The repository, Pages settings, tag and GitHub release remain unpublished.
-Counterlap is the approved product identity for v0.1.0. The package remains
-private. See [release verification](release-verification.md) for the observed
-browser, privacy, artifact and performance results.
+Counterlap is published from the [public repository](https://github.com/orivstelq/counterlap)
+to the [synthetic-only demo](https://counterlap.sidbajoji.dev/) using GitHub Pages.
+The npm package remains private. See [release verification](release-verification.md)
+for the recorded browser, privacy, artifact and performance checks.
 
 The [brand configuration](../src/app/brand.json) supplies the lowercase
 wordmark, tagline, description, palette and reference to the
@@ -29,23 +29,18 @@ audits the contents before uploading `dist/`. Build permissions are read-only.
 The dependent deploy job uses Pages and OIDC write permissions and the
 `github-pages` environment. See [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-## Publication sequence after approval
+## Publication checklist
 
-1. Review the proposed Counterlap release commit and its exact hosted CI result.
-   Confirm the history and public artifact audits for that commit.
-2. Separately authorize any repository visibility change. Use an eligible
-   existing GitHub Pages setup with no new spending. Keep the repository private
-   until permission to change its visibility is explicit. A Pages site can be
-   publicly reachable even while its source repository is private.
-3. In repository **Settings → Pages**, select **GitHub Actions** as the source
-   and review the `github-pages` environment's protections. Manually run
-   **Publish approved static build** against the verified `main` commit with
-   publication confirmed. Check the deployed site under its repository base
-   path, verify the asset inventory and update the README demo placeholder.
-4. With separate approval for tagging and release publication, tag the verified
-   commit with `git tag -a v0.1.0 <verified-commit> -m "v0.1.0"`, push
-   only that tag with `git push origin v0.1.0`, then publish the GitHub release
-   from the verified changelog. No npm publication is planned.
-
-Repository, directory and package identifiers still use their existing
-technical names. See [GitHub's publishing-source settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+1. Confirm the authorized release version, exact `main` commit, hosted CI,
+   reachable-history audit, and publication-specific artifact audit.
+2. Keep **GitHub Actions** selected in **Settings → Pages**. Manually run
+   **Publish approved static build** on `main` with `publish` set to true.
+   Check the resulting deployment and compare its files against the audited
+   artifact. Verify all four workspaces and confirm public import stays disabled.
+3. Verify custom-domain DNS, certificate validity and HTTPS enforcement.
+   GitHub verifies ownership of `counterlap.sidbajoji.dev` through a scoped TXT
+   record. The DNS-only CNAME points to `orivstelq.github.io`.
+4. Create an annotated version tag on the verified release commit. Push that
+   tag and publish the GitHub release using the [changelog](../CHANGELOG.md).
+   Keep historical datasets, caches, screenshots and build artifacts out of
+   the release attachments. The release is distributed through GitHub.
